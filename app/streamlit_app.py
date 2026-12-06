@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from desk import engine as E  # noqa: E402
 from desk.agents import RUNS, run_cycle, save_run  # noqa: E402
+from desk.learning import REJECTION_REASONS, CampaignMemory, load_history  # noqa: E402
 from desk.synthetic import TRUTH, generate  # noqa: E402
 
 MAX_LIVE_RUNS_PER_SESSION = 2
@@ -85,6 +86,8 @@ textarea[aria-label="Arabic message"] { direction:rtl; text-align:right; font-fa
 .stTabs [data-baseweb="tab-highlight"] { background:var(--teal) !important; }
 .done { background:var(--teal-soft); color:var(--teal); border-radius:10px; padding:0.8rem 1rem; font-weight:500; }
 .done.no { background:var(--red-soft); color:var(--red); }
+.chip.test { background:var(--gold-soft); color:var(--gold); }
+.learn { background:var(--teal-soft); border-radius:10px; padding:0.7rem 1rem; margin-top:0.6rem; font-size:0.92rem; }
 @media (max-width: 900px) { .figs { grid-template-columns:repeat(2, 1fr); } .pairhero { flex-direction:column; gap:0.8rem; } .store { flex:auto; width:100%; } }
 </style>
 """, unsafe_allow_html=True)
@@ -110,13 +113,26 @@ def load_saved():
         p = RUNS / f"{name}.json"
         if p.exists():
             c = json.loads(p.read_text(encoding="utf-8"))
+            if "week" not in c.get("meta", {}):      # made before the learning loop (older data world): skip
+                continue
             if all(o["from_brand"] in stores for o in c["analyst"]["output"]["opportunities"]):
                 return c, name
     return None, None
 
 
+@st.cache_resource(show_spinner=False)
+def get_history():
+    m, name = load_history(RUNS)
+    return m.to_dict(), m.week, name
+
+
 eng = get_engine()
 ss = st.session_state
+if "memory" not in ss:                       # each visitor gets their own copy of the desk's history
+    _h, _week, ss.history_source = get_history()
+    ss.memory = CampaignMemory.from_dict(_h)
+    ss.memory.new_week(_week)
+eng.memory = ss.memory
 ss.setdefault("decisions", {})
 ss.setdefault("live_runs", 0)
 if "cycle" not in ss:
@@ -162,11 +178,13 @@ if not opps:
 
 total = sum(acts[(o["from_brand"], o["to_brand"])]["output"].get("expected_incremental_gross_margin_aed", 0)
             for o in opps if (o["from_brand"], o["to_brand"]) in acts)
+hist_note = (f" The desk has learned from <b>{len(ss.memory.campaigns)} past campaigns</b> "
+             f"(12 simulated weeks; see the Learning tab)." if ss.memory.campaigns else "")
 st.markdown(f'<div class="weekline">This week the agents found <b>{len(opps)} opportunities</b>. If you approve all of them, '
-            f'the expected extra gross margin is <span class="gold">{aed(total)}</span> over 90 days.</div>',
+            f'the expected extra gross margin is <span class="gold">{aed(total)}</span> over 90 days.{hist_note}</div>',
             unsafe_allow_html=True)
 
-tab_inbox, tab_results, tab_about = st.tabs(["This week", "Performance", "How it works"])
+tab_inbox, tab_results, tab_learn, tab_about = st.tabs(["This week", "Performance", "Learning", "How it works"])
 
 # ------------------------------------------------------------------ inbox
 with tab_inbox:
@@ -178,7 +196,8 @@ with tab_inbox:
             a = acts.get((o["from_brand"], o["to_brand"]), {}).get("output", {})
             dec = ss.decisions.get(key, {}).get("status")
             chip = (f'<span class="chip ok">{esc(dec)}</span>' if dec and dec.startswith("Approved") else
-                    f'<span class="chip no">{esc(dec)}</span>' if dec else '<span class="chip">To review</span>')
+                    f'<span class="chip no">{esc(dec)}</span>' if dec else
+                    '<span class="chip test">Test · to review</span>' if a.get("is_test") else '<span class="chip">To review</span>')
             st.markdown(f"""<div class="ticket {'sel' if key == sel else ''}">
               <div class="pair">{esc(o['from_brand'])}<span>to</span>{esc(o['to_brand'])}</div>
               <div class="line">{esc(o['headline'])}</div>
@@ -225,7 +244,7 @@ with tab_inbox:
             cg = est.get("control_group", {})
             st.markdown(f"""<div class="figs">
               <div class="fig main"><div class="v">{aed(est.get('expected_incremental_gross_margin_aed'))}</div>
-                <div class="k">Expected extra gross margin, after discount cost (planning estimate)</div></div>
+                <div class="k">Expected extra gross margin, after discount cost ({esc('learned estimate' if ss.memory.campaigns else 'planning estimate')})</div></div>
               <div class="fig"><div class="v">{pol['eligible_audience']:,}</div>
                 <div class="k">Customers reached, of {pol['audience_before_rules']:,} before the rules</div></div>
               <div class="fig"><div class="v">{cg.get('holdout_share', 0):.0%}</div>
@@ -233,6 +252,16 @@ with tab_inbox:
               <div class="fig"><div class="v">{aed(est.get('expected_discount_cost_aed'))}</div>
                 <div class="k">Expected cost of the discount</div></div>
             </div>""", unsafe_allow_html=True)
+            if a.get("is_test") or a.get("learning_note"):
+                test_html = (f'<b>This is this week\'s test.</b> {esc(a.get("test_reason", ""))}<br>' if a.get("is_test") else "")
+                st.markdown(f'<div class="learn">{test_html}<b>What past campaigns changed:</b> {esc(a.get("learning_note", ""))}'
+                            f'<br><span class="muted">Estimate range: AED {est.get("net_margin_range_90_aed", ["?", "?"])[0]:,} to '
+                            f'{est.get("net_margin_range_90_aed", ["?", "?"])[1]:,} net of send cost (90% range) · '
+                            f'{esc(est.get("estimate_source", ""))}</span></div>', unsafe_allow_html=True)
+            conflicts = pol.get("manager_feedback_conflicts") or []
+            if conflicts:
+                st.markdown('<div class="done no" style="margin-top:0.6rem">Conflicts with earlier manager feedback: '
+                            + esc(" ".join(conflicts)) + '</div>', unsafe_allow_html=True)
             why = a.get("rationale", "")
             st.markdown(f'<div class="panel" style="margin-top:0.6rem"><span class="muted">Strategist\'s reasoning</span><br>'
                         f'{esc(why)}{"<br><i>You changed the action, so the figures above were recalculated.</i>" if edited else ""}'
@@ -267,9 +296,11 @@ with tab_inbox:
 
             st.markdown('<div class="sect">Your decision</div>', unsafe_allow_html=True)
             if not decided:
-                b1, b2, b3 = st.columns([1.1, 0.9, 2.2])
-                reason = b3.text_input("Reason for rejecting (optional)", key=f"why_{sel}",
-                                       placeholder="For example: Beauty has a launch that week", label_visibility="collapsed")
+                b1, b2, b3, b4 = st.columns([1.1, 0.8, 1.3, 1.6])
+                reason_code = b3.selectbox("Reason", list(REJECTION_REASONS), format_func=REJECTION_REASONS.get,
+                                           key=f"rc_{sel}", label_visibility="collapsed")
+                reason = b4.text_input("Note (optional)", key=f"why_{sel}",
+                                       placeholder="e.g. Beauty has a launch that week", label_visibility="collapsed")
                 if b1.button("Approve and send", type="primary", disabled=not pol["passed"], key=f"ok_{sel}",
                              use_container_width=True):
                     act = E.Action(o["from_brand"], o["to_brand"], channel, discount,
@@ -280,14 +311,18 @@ with tab_inbox:
                                          "results": res, "lift": E.measure_lift(res), "measurable": cg.get("measurable")}
                     st.rerun()
                 if b2.button("Reject", key=f"no_{sel}", use_container_width=True):
-                    ss.decisions[sel] = {"status": "Rejected", "reason": reason or "no reason given"}
+                    ss.memory.reject(ss.memory.week, {"from_brand": o["from_brand"], "to_brand": o["to_brand"],
+                                                      "channel": channel, "discount": discount}, reason_code, reason)
+                    ss.decisions[sel] = {"status": "Rejected",
+                                         "reason": REJECTION_REASONS[reason_code] + (f": {reason}" if reason else "")}
                     st.rerun()
             elif decided["status"].startswith("Approved"):
                 st.markdown('<div class="done">Approved. The send was simulated; see the Performance tab for what happened '
                             'over 90 days.</div>', unsafe_allow_html=True)
             else:
-                st.markdown(f'<div class="done no">Rejected: {esc(decided.get("reason"))}. The reason is logged for the '
-                            f'agents.</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="done no">Rejected: {esc(decided.get("reason"))}. Saved to the desk\'s memory: '
+                            f'the next run flags options that repeat it, and the Strategist sees it in past_campaigns.</div>',
+                            unsafe_allow_html=True)
 
             with st.expander("How the agents got here"):
                 for who, res in (("Analyst", ss.cycle["analyst"]), ("Strategist", s)):
@@ -492,6 +527,116 @@ with tab_results:
             found = sum((o["from_brand"], o["to_brand"]) in planted for o in opps)
             st.markdown(f"Of the Analyst's {len(opps)} picks, **{found}** are store pairs deliberately built into the data.")
 
+# ------------------------------------------------------------------ learning
+def load_learning():
+    for name in ("live", "mock"):
+        p = RUNS / "learning" / f"{name}.json"
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8")), name
+    return None, None
+
+
+with tab_learn:
+    import altair as alt
+    L, lname = load_learning()
+    if not L:
+        st.info("No learning simulation saved yet. Run `python -m desk.simulate`.")
+    else:
+        sm, aw = L["summary"], L["across_worlds"]
+        who = "real Claude agents" if lname == "live" else "rule-following stand-in agents (no AI calls)"
+        st.markdown(f"""<div class="panel" style="line-height:1.55"><b>Does the desk get better from its own results?</b>
+        We ran it for {sm['weeks']} simulated weeks. Each week it proposed 3 campaigns, a simulated manager approved or rejected
+        them, approved campaigns were measured against their control group, and the results went into the desk's memory.
+        The same weeks were run with learning switched off: that is a <b>traditional recommender</b>, using fixed planning
+        assumptions. Learning arm agents: {who}.</div>""", unsafe_allow_html=True)
+        rng_txt = (f"median of {aw['worlds']} random worlds; range {aed(aw['extra_margin_min_aed'])} to "
+                   f"{aed(aw['extra_margin_max_aed'])}, positive in {aw['positive_in']} of {aw['worlds']}"
+                   if aw["worlds"] > 1 else "one world")
+        st.markdown(f"""<div class="figs">
+          <div class="fig main"><div class="v">+{aed(sm['extra_margin_from_learning_aed'])}</div>
+            <div class="k">Extra true net margin over {sm['weeks']} weeks vs the traditional recommender ({rng_txt})</div></div>
+          <div class="fig"><div class="v">{sm['learning_share_of_best_avg']:.0%} vs {sm['static_share_of_best_avg']:.0%}</div>
+            <div class="k">Average share of the best possible margin each week: learning vs traditional</div></div>
+          <div class="fig"><div class="v">{sm['static_forecast_error_pp']:.2f} → {sm['forecast_error_last_4_weeks_pp']:.2f} pts</div>
+            <div class="k">Forecast error on campaigns sent: traditional → learning desk in its last 4 weeks</div></div>
+          <div class="fig"><div class="v">{sm['tests_run']} · {sum(sm['rejections_learning'])}</div>
+            <div class="k">Tests run (max 1 a week) · manager rejections</div></div>
+        </div>""", unsafe_allow_html=True)
+
+        rows = []
+        for arm, label in (("learning", "Learning desk"), ("static", "Traditional recommender")):
+            cum = 0
+            for w in L[arm]["weeks"]:
+                cum += w["true_net_margin_aed"]
+                rows.append({"Week": w["week"], "Desk": label, "Share of best possible": w["share_of_best"],
+                             "Cumulative true net margin (AED)": cum, "Forecast error (pts)": w["forecast_error_pp"]})
+        df = pd.DataFrame(rows)
+        color = alt.Color("Desk:N", scale=alt.Scale(domain=["Learning desk", "Traditional recommender"],
+                                                    range=["#0E7C74", "#9AA3B2"]), legend=alt.Legend(orient="top", title=None))
+        base = alt.Chart(df).encode(x=alt.X("Week:O", axis=alt.Axis(labelAngle=0)), color=color)
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown('<div class="sect">Each week: margin earned as a share of the best possible</div>', unsafe_allow_html=True)
+            st.altair_chart((base.mark_line(point=True).encode(
+                y=alt.Y("Share of best possible:Q", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0.5, 1.0])),
+                tooltip=["Week", "Desk", alt.Tooltip("Share of best possible:Q", format=".0%")])).properties(height=260),
+                use_container_width=True)
+            st.markdown('<div class="muted">"Best possible" uses the answer key only a synthetic world has: the true effect of '
+                        'every channel and discount, within policy and within what the manager accepts. Dips are test weeks: '
+                        'a test gives up a little margin now to learn.</div>', unsafe_allow_html=True)
+        with c2:
+            st.markdown('<div class="sect">How wrong the forecasts were, campaign by campaign</div>', unsafe_allow_html=True)
+            st.altair_chart((base.mark_line(point=True).encode(
+                y=alt.Y("Forecast error (pts):Q", title="Predicted vs true uplift (pts)"),
+                tooltip=["Week", "Desk", alt.Tooltip("Forecast error (pts):Q", format=".2f")])).properties(height=260),
+                use_container_width=True)
+            st.markdown('<div class="muted">Average gap between the uplift the desk predicted and the true uplift of the '
+                        'campaigns it sent.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sect">Cumulative true net margin</div>', unsafe_allow_html=True)
+        st.altair_chart(base.mark_line(point=True).encode(
+            y=alt.Y("Cumulative true net margin (AED):Q", axis=alt.Axis(format=",.0f")),
+            tooltip=["Week", "Desk", alt.Tooltip("Cumulative true net margin (AED):Q", format=",.0f")]).properties(height=240),
+            use_container_width=True)
+
+        st.markdown('<div class="sect">What it learned</div>', unsafe_allow_html=True)
+        le = L["learning"]["learned_effects"]
+        d1, d2 = st.columns(2)
+        with d1:
+            t = pd.DataFrame([{"Store": k, "Plan assumed": v["planning_assumption"], "Desk learned": v["learned"],
+                               "True (answer key)": TRUTH.discount_sensitivity[k],
+                               "Campaigns with a discount": v["campaigns_with_discount"]}
+                              for k, v in le["discount_effect_by_store"].items()])
+            st.markdown("**How much a discount moves each store's shoppers** (extra conversion per 100% off; 0.10 = "
+                        "10% off adds 1 point)")
+            st.dataframe(t, hide_index=True, use_container_width=True)
+        with d2:
+            t = pd.DataFrame([{"Channel": CHANNEL[k], "Plan assumed (pts)": v["planning_assumption"],
+                               "Desk learned (pts)": v["learned"], "Campaigns": v["campaigns"]}
+                              for k, v in le["channel_effect_pp"].items()])
+            st.markdown("**How much better or worse each channel works than average** (the plan treats all channels as equal)")
+            st.dataframe(t, hide_index=True, use_container_width=True)
+            st.markdown('<div class="muted">Channels and stores with no campaigns stay at the plan, with a wide range: '
+                        'the desk does not pretend to know what it has not tested.</div>', unsafe_allow_html=True)
+
+        st.markdown('<div class="sect">Week by week</div>', unsafe_allow_html=True)
+        log = []
+        for w in L["learning"]["weeks"]:
+            for r in w["rejections"]:
+                log.append({"Week": w["week"], "Campaign": r["pair"], "Action": r["proposed"], "Type": "Rejected by manager",
+                            "Predicted uplift (pts)": None, "Measured (pts)": None, "True (pts)": None,
+                            "Note": f"{REJECTION_REASONS.get(r['reason'], r['reason'])}: {r['note']}"})
+            for c in w["campaigns"]:
+                log.append({"Week": w["week"], "Campaign": c["pair"],
+                            "Action": f"{CHANNEL[c['channel']]}, " + ("no discount" if c["discount"] == 0 else f"{c['discount']:.0%} off"),
+                            "Type": "Test" if c["is_test"] else "Sent",
+                            "Predicted uplift (pts)": c["predicted_uplift_pp"], "Measured (pts)": c["measured_uplift_pp"],
+                            "True (pts)": c["true_uplift_pp"], "Note": c.get("learning_note") or ""})
+        st.dataframe(pd.DataFrame(log), hide_index=True, use_container_width=True, height=360)
+        rules = "; ".join(f"{r['note']}" for r in L["manager_rules_hidden_from_desk"])
+        st.markdown(f'<div class="muted">The simulated manager has preferences the desk is never told, only hears as '
+                    f'rejection reasons: {esc(rules)} Each campaign reaches a fresh cohort of the same audience size, so '
+                    f'audiences don\'t shrink over the weeks (a simplification).</div>', unsafe_allow_html=True)
+
 # ------------------------------------------------------------------ about
 with tab_about:
     st.markdown("""<div class="panel" style="max-width:780px; line-height:1.6">
@@ -505,7 +650,10 @@ approved, measures whether it worked.</p>
 no-discount options first and suggests a discount only if it earns more margin.</li>
 <li><b>Calculation engine (code):</b> does every number, applies consent and contact rules, and sizes the group held back
 for measurement.</li>
-<li><b>You:</b> approve, change or reject. Nothing is sent without your approval.</li>
+<li><b>You:</b> approve, change or reject (with a reason). Nothing is sent without your approval.</li>
+<li><b>Memory (code):</b> every measured result updates the desk's estimates of what each channel and discount really
+does, and every rejection reason is remembered. At most one campaign a week is a labelled <i>test</i> of an option the
+desk is unsure about. See the Learning tab.</li>
 </ul>
 <p><b>What's real and what isn't.</b> The stores and customers are invented, and the sends are simulated. The data has
 known patterns built in, so we can test whether the agents find them and whether the measurement recovers the true

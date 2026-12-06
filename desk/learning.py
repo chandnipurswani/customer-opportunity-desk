@@ -198,3 +198,18 @@ def chance_better(mu_a: float, sd_a: float, mu_b: float, sd_b: float) -> float:
     """P(option a beats option b) under independent normal estimates."""
     s = np.sqrt(sd_a ** 2 + sd_b ** 2)
     return float(1 - NormalDist().cdf((mu_b - mu_a) / s)) if s > 0 else float(mu_a > mu_b)
+
+
+def load_history(runs_dir) -> tuple["CampaignMemory", str | None]:
+    """The desk's memory after the saved 12-week simulation (real-agent run if there is one, else mock), ready for
+    'next week'. Returns an empty memory if no simulation has been saved."""
+    import json
+    from pathlib import Path
+    for name in ("live", "mock"):
+        p = Path(runs_dir) / "learning" / f"{name}.json"
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            m = CampaignMemory.from_dict(d["learning"]["memory"])
+            m.new_week(len(d["learning"]["weeks"]) + 1)
+            return m, name
+    return CampaignMemory(), None

@@ -59,8 +59,8 @@ def run_arm(engine: Engine, weeks: int = 12, learn: bool = True, live: bool = Fa
     rows, cost = [], 0.0
     for w in range(1, weeks + 1):
         engine.memory.new_week(w)
-        if progress:
-            print(f"[{'learning' if learn else 'static'}{' live' if live else ''}] week {w}", flush=True)
+        if progress and (live or w in (1, weeks)):
+            print(f"[{'learning' if learn else 'static'}{' live' if live else ''} world {seed}] week {w}", flush=True)
         if live:
             an = run_agent(engine, ANALYST_SYSTEM, f"Week {w}. Find this week's top {TOP_N} cross-brand opportunities.",
                            ["brand_pair_stats", "pair_detail"], model=model)
@@ -127,7 +127,8 @@ def summarise(learning: dict, static: dict) -> dict:
         "learning_true_net_margin_aed": tot(learning, "true_net_margin_aed"),
         "static_true_net_margin_aed": tot(static, "true_net_margin_aed"),
         "extra_margin_from_learning_aed": tot(learning, "true_net_margin_aed") - tot(static, "true_net_margin_aed"),
-        "learning_share_of_best_first_week": learning["weeks"][0]["share_of_best"],
+        "learning_share_of_best_avg": round(stats.mean(w["share_of_best"] for w in learning["weeks"]), 3),
+        "static_share_of_best_avg": round(stats.mean(w["share_of_best"] for w in static["weeks"]), 3),
         "learning_share_of_best_last_4_weeks": round(stats.mean(w["share_of_best"] for w in learning["weeks"] if w["week"] in last4), 3),
         "static_share_of_best_last_4_weeks": round(stats.mean(w["share_of_best"] for w in static["weeks"] if w["week"] in last4), 3),
         "forecast_error_first_4_weeks_pp": round(stats.mean(w["forecast_error_pp"] for w in learning["weeks"][:4]), 3),
@@ -139,13 +140,27 @@ def summarise(learning: dict, static: dict) -> dict:
     }
 
 
-def run(weeks: int = 12, live: bool = False, model: str | None = None, progress: bool = True) -> dict:
+def run(weeks: int = 12, live: bool = False, model: str | None = None, progress: bool = True, seeds: int = 5) -> dict:
+    """Static arm once (its decisions don't depend on outcomes). Learning arm: with mock agents, several random worlds
+    (different campaign outcomes) so we report a range, not a lucky run; the median world is the one shown in detail.
+    With live agents, one world (seed 0)."""
     from .synthetic import generate
     engine = Engine(generate())
-    learning = run_arm(engine, weeks, learn=True, live=live, model=model, progress=progress)
     static = run_arm(engine, weeks, learn=False, live=False, progress=progress)
+    arms = []
+    for sd in range(1 if live else seeds):
+        arms.append(run_arm(engine, weeks, learn=True, live=live, model=model, progress=progress, seed=sd))
+    sums = [summarise(a, static) for a in arms]
+    order = sorted(range(len(arms)), key=lambda i: sums[i]["extra_margin_from_learning_aed"])
+    mid = order[len(order) // 2]
+    extra = [s["extra_margin_from_learning_aed"] for s in sums]
     out = {"created": dt.datetime.now().isoformat(timespec="seconds"), "agents": (model or MODEL) if live else "mock",
-           "summary": summarise(learning, static), "learning": learning, "static": static,
+           "summary": sums[mid], "learning": arms[mid], "static": static,
+           "across_worlds": {"worlds": len(arms), "shown_world_seed": arms[mid]["seed"],
+                             "extra_margin_aed": extra, "extra_margin_median_aed": sorted(extra)[len(extra) // 2],
+                             "extra_margin_min_aed": min(extra), "extra_margin_max_aed": max(extra),
+                             "positive_in": sum(e > 0 for e in extra),
+                             "forecast_error_last_4_weeks_pp": [s["forecast_error_last_4_weeks_pp"] for s in sums]},
            "manager_rules_hidden_from_desk": [{"reason": r["reason"], "note": r["note"]} for r in SimManager.RULES]}
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / ("live.json" if live else "mock.json")
@@ -159,9 +174,10 @@ def main():
     ap.add_argument("--weeks", type=int, default=12)
     ap.add_argument("--live", action="store_true", help="real Claude agents in the learning arm (costs a few dollars)")
     ap.add_argument("--model", default=None)
+    ap.add_argument("--seeds", type=int, default=5, help="random worlds for the mock learning arm")
     a = ap.parse_args()
     print("Loading the synthetic customer base…", flush=True)
-    r = run(a.weeks, a.live, a.model)
+    r = run(a.weeks, a.live, a.model, seeds=a.seeds)
     s = r["summary"]
     print(f"\nOver {s['weeks']} weeks, true net margin: learning AED {s['learning_true_net_margin_aed']:,.0f} vs "
           f"static AED {s['static_true_net_margin_aed']:,.0f} (+AED {s['extra_margin_from_learning_aed']:,.0f})")
@@ -172,6 +188,10 @@ def main():
     print(f"Manager rejections per week (learning): {s['rejections_learning']}")
     if r["learning"]["agent_cost_usd"]:
         print(f"Agent cost: ${r['learning']['agent_cost_usd']:.2f}")
+    aw = r["across_worlds"]
+    if aw["worlds"] > 1:
+        print(f"Across {aw['worlds']} random worlds: extra margin {aw['extra_margin_aed']} (positive in {aw['positive_in']}); "
+              f"showing the median world (seed {aw['shown_world_seed']}).")
     print("Saved", r["path"])
 
 

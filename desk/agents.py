@@ -274,7 +274,12 @@ def save_run(cycle: dict, name: str = "latest") -> Path:
 if __name__ == "__main__":
     from .synthetic import generate
     print("Loading the synthetic customer base…", flush=True)
+    from .learning import load_history
     eng = Engine(generate())
+    eng.memory, hist = load_history(RUNS)
+    if hist:
+        print(f"Using the desk's history: {len(eng.memory.campaigns)} past campaigns from the saved {hist} simulation "
+              f"(this is week {eng.memory.week}).", flush=True)
     c = run_cycle(eng, progress=True)
     p = save_run(c, "mock" if c["meta"]["model"] == "mock" else "latest")
     ch = c["meta"]["checks"]

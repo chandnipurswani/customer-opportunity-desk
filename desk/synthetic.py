@@ -71,7 +71,7 @@ class Truth:
 TRUTH = Truth()
 
 
-def generate(n_customers: int = 50_000, seed: int = 7) -> dict[str, pd.DataFrame]:
+def generate(n_customers: int = 200_000, seed: int = 7) -> dict[str, pd.DataFrame]:
     rng = np.random.default_rng(seed)
     n = n_customers
     home = rng.choice(6, size=n, p=HOME_SHARE)
