@@ -2953,10 +2953,8 @@
     },
     {
      "numbers_stated": 27,
-     "unsupported": [
-      -3.0
-     ],
-     "faithful": false
+     "unsupported": [],
+     "faithful": true
     },
     {
      "numbers_stated": 32,
@@ -2964,6 +2962,7 @@
      "faithful": true
     }
    ]
-  }
+  },
+  "checks_note": "re-checked with the fixed number check (week-3 was misread as -3)"
  }
 }
