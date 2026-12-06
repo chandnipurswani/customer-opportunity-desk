@@ -224,7 +224,8 @@ def plan_action(engine: Engine, opp: dict, mock: bool, progress: bool = False, m
 
 
 # ---------------------------------------------------------------- checks
-NUM = re.compile(r"-?\d[\d,]*\.?\d*")
+# a "-" counts as a minus sign only when it isn't joining two words or numbers ("weeks 1-3", "Kids-Home")
+NUM = re.compile(r"(?:(?<![\w.])-)?\d[\d,]*\.?\d*")
 
 
 def _numbers(obj) -> set[float]:
