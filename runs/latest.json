@@ -4,65 +4,64 @@
    "opportunities": [
     {
      "rank": 1,
-     "from_brand": "Sports",
-     "to_brand": "Electronics",
-     "headline": "Target Sports customers who have never bought Electronics. This pair combines strong affinity with a large audience and a big basket.",
+     "from_brand": "Fashion",
+     "to_brand": "Beauty",
+     "headline": "Fashion shoppers who have never tried Beauty are the biggest pool with strong affinity, and Beauty has the best margin.",
      "evidence": [
-      "Affinity lift is 2.19. That is the second highest of all pairs, just below Kids to Home at 2.29.",
-      "The audience is 17,582 active Sports customers who have never bought Electronics. That is about 6,000 more than Kids to Home (11,414).",
-      "Without any campaign, about 1.91% buy Electronics within 90 days.",
-      "The average Electronics basket is AED 900, but gross margin is only 20%.",
-      "Consent: email 70%, SMS 55%, app push 40%, WhatsApp 35%. Language is 65% English and 35% Arabic.",
-      "Cities: Dubai 45%, Abu Dhabi 30%, Sharjah 15%, Al Ain 10%."
+      "Affinity lift is 2.07, which ranks 3rd of the 4 pairs compared. The audience is 26,616, which ranks 1st.",
+      "The audience is Fashion customers active in the last 90 days who have never bought Beauty.",
+      "Beauty's average basket is AED 180 and its gross margin is 0.6, the highest margin of the top pairs.",
+      "Consent is highest for email at 0.7. SMS is 0.54, app push is 0.4 and WhatsApp is 0.35.",
+      "The audience is 64% English and 36% Arabic. Dubai is 46% and Abu Dhabi is 30%.",
+      "The pair has the largest evidence base, with 17,180 multi-brand customers."
      ],
-     "why_it_matters": "The lift is almost as high as the top pair and the audience is much bigger. The AED 900 basket offsets the thin 20% margin. By my read of the basket and margin figures, profit per order is similar to Kids to Home. The larger audience gives it the edge. Email and SMS reach the most people. Avoid discount-led offers, because a 20% margin leaves little room.",
+     "why_it_matters": "This pair gives the most reach. Its lift is only slightly below the top pair, and its margin is the best. The basket is small, so success depends on volume. Start with email and SMS.",
      "risks": [
-      "Lift shows who tends to shop both brands. It does not show that a campaign causes the purchase.",
-      "The 20% margin means any discount cuts profit sharply.",
-      "Large electronics purchases are less frequent, so conversion may be slower than the 90-day window suggests.",
-      "Kids to Home is close behind on lift. The ranking of these two depends on how you weigh audience size against margin."
+      "The Beauty basket is the smallest of the group, so each conversion is worth less.",
+      "The natural 90-day cross-purchase rate is already 0.0192. Some of these customers would buy anyway, so measure results against a holdout group.",
+      "Lift shows who is more likely to buy. It does not show that a campaign will cause the purchase."
      ],
-     "confidence": "medium"
+     "confidence": "high"
     },
     {
      "rank": 2,
      "from_brand": "Kids",
      "to_brand": "Home",
-     "headline": "Kids customers are the strongest affinity match for Home, with healthy basket and margin, but the audience is smaller.",
+     "headline": "Kids customers have the strongest pull toward Home, with a solid basket and margin, but the audience is the smallest.",
      "evidence": [
-      "Affinity lift is 2.29, the highest of all pairs, based on 7,571 multi-brand customers.",
-      "The audience is 11,414 active Kids customers who have never bought Home.",
-      "Without any campaign, about 2% buy Home within 90 days.",
-      "The average Home basket is AED 450 at a 45% gross margin. This is the best basket-and-margin mix of the top three.",
-      "Consent: email 69%, SMS 54%, app push 40%, WhatsApp 35%. Language is 65% English and 35% Arabic.",
-      "Cities: Dubai 46%, Abu Dhabi 30%, Sharjah 15%, Al Ain 9%."
+      "Affinity lift is 2.29, the highest of the pairs compared (rank 1). The audience is 11,414, which ranks 4th of 4.",
+      "Compared with Fashion→Beauty, the lift is higher by 0.22. The audience is 0.43 times the size.",
+      "Home's average basket is AED 450 and its gross margin is 0.45.",
+      "The natural 90-day cross rate is 0.02.",
+      "Consent is 0.69 for email, 0.54 for SMS, 0.4 for app push and 0.35 for WhatsApp.",
+      "The audience is 65% English and 35% Arabic. Dubai is 46% and Abu Dhabi is 30%."
      ],
-     "why_it_matters": "This pair has the highest affinity and the best unit economics. Its ranking below Sports to Electronics comes only from its smaller audience. If you want the safest, highest-quality offer, this is it. It is a good fit for a Home offer with a family angle.",
+     "why_it_matters": "These customers are the most likely to convert, and each Home sale is worth more than a Beauty sale. The trade-off is reach. It suits a focused, well-timed campaign, such as a family or home-refresh message.",
      "risks": [
-      "Smallest audience of the top three, so total upside is capped.",
-      "Lift is correlation, not proof that a campaign will work.",
-      "I have no data on seasonality for Home purchases at this time of year."
+      "It has the smallest audience and the thinnest evidence base, with 7,571 multi-brand customers.",
+      "Because it is small, the total result will be smaller than Fashion→Beauty unless the conversion rate is much higher.",
+      "I did not calculate expected profit, so the order of ranks 1 and 2 is a judgment call."
      ],
      "confidence": "medium"
     },
     {
      "rank": 3,
-     "from_brand": "Fashion",
-     "to_brand": "Beauty",
-     "headline": "Fashion customers are the biggest audience with strong affinity for Beauty, but Beauty baskets are small.",
+     "from_brand": "Sports",
+     "to_brand": "Electronics",
+     "headline": "Sports customers show high affinity for Electronics and the audience is large, but the margin is thin.",
      "evidence": [
-      "Affinity lift is 2.07, based on 17,180 multi-brand customers.",
-      "The audience is 26,616 active Fashion customers who have never bought Beauty. That is the largest of all the top pairs.",
-      "Without any campaign, about 1.92% buy Beauty within 90 days.",
-      "The average Beauty basket is AED 180, but gross margin is 60%, the highest of the group.",
-      "Consent: email 70%, SMS 54%, app push 40%, WhatsApp 35%. Language is 64% English and 36% Arabic.",
-      "Cities: Dubai 46%, Abu Dhabi 30%, Sharjah 15%, Al Ain 10%."
+      "Affinity lift is 2.19, which ranks 2nd. The audience is 17,582, which ranks 2nd.",
+      "Compared with Fashion→Beauty, the lift is higher by 0.12. The audience is 0.66 times the size.",
+      "Electronics has the largest basket at AED 900, but the lowest margin at 0.2.",
+      "The natural 90-day cross rate is 0.0191.",
+      "Consent is 0.7 for email, 0.55 for SMS, 0.4 for app push and 0.35 for WhatsApp.",
+      "The audience is 65% English and 35% Arabic. Dubai is 45% and Abu Dhabi is 30%."
      ],
-     "why_it_matters": "This pair reaches the most people at the lowest cost. The 60% margin means each order earns a good share. The small basket means total profit depends on volume. A Beauty first-purchase offer may also lead to repeat buying, but I have no data to confirm that.",
+     "why_it_matters": "Demand signals are strong and the pool is large. Margin is the weak point. Avoid heavy discounts, because they could remove most of the profit. Bundles or accessories may protect margin better.",
      "risks": [
-      "Lowest basket value of the top three, so total profit is likely to be the lowest of the three.",
-      "Lift does not prove a campaign will cause purchases.",
-      "I have no data on repeat purchase, so the value of a new Beauty customer beyond the first order is unknown."
+      "The margin of 0.2 leaves little room for discounts.",
+      "A basket of AED 900 is a bigger purchase, so conversion may be slower.",
+      "Beauty→Fashion (lift 1.79, audience 17,066) is the next-best pair. I left it out because its lift is lower and its audience is similar in size."
      ],
      "confidence": "medium"
     }
@@ -278,68 +277,151 @@
       "whatsapp": 0.35
      }
     }
+   },
+   {
+    "tool": "compare_pairs",
+    "input": {
+     "pairs": [
+      {
+       "from_brand": "Fashion",
+       "to_brand": "Beauty"
+      },
+      {
+       "from_brand": "Kids",
+       "to_brand": "Home"
+      },
+      {
+       "from_brand": "Sports",
+       "to_brand": "Electronics"
+      },
+      {
+       "from_brand": "Beauty",
+       "to_brand": "Fashion"
+      }
+     ]
+    },
+    "output": {
+     "first_pair": "Fashion->Beauty",
+     "pairs": [
+      {
+       "from_brand": "Fashion",
+       "to_brand": "Beauty",
+       "affinity_lift": 2.07,
+       "multi_brand_evidence_n": 17180,
+       "audience_size": 26616,
+       "rank_by_affinity_lift": 3,
+       "rank_by_audience": 1,
+       "audience_difference_vs_first": 0,
+       "audience_ratio_vs_first": 1.0,
+       "lift_difference_vs_first": 0.0
+      },
+      {
+       "from_brand": "Kids",
+       "to_brand": "Home",
+       "affinity_lift": 2.29,
+       "multi_brand_evidence_n": 7571,
+       "audience_size": 11414,
+       "rank_by_affinity_lift": 1,
+       "rank_by_audience": 4,
+       "audience_difference_vs_first": -15202,
+       "audience_ratio_vs_first": 0.43,
+       "lift_difference_vs_first": 0.22
+      },
+      {
+       "from_brand": "Sports",
+       "to_brand": "Electronics",
+       "affinity_lift": 2.19,
+       "multi_brand_evidence_n": 11107,
+       "audience_size": 17582,
+       "rank_by_affinity_lift": 2,
+       "rank_by_audience": 2,
+       "audience_difference_vs_first": -9034,
+       "audience_ratio_vs_first": 0.66,
+       "lift_difference_vs_first": 0.12
+      },
+      {
+       "from_brand": "Beauty",
+       "to_brand": "Fashion",
+       "affinity_lift": 1.79,
+       "multi_brand_evidence_n": 10854,
+       "audience_size": 17066,
+       "rank_by_affinity_lift": 4,
+       "rank_by_audience": 3,
+       "audience_difference_vs_first": -9550,
+       "audience_ratio_vs_first": 0.64,
+       "lift_difference_vs_first": -0.28
+      }
+     ]
+    }
    }
   ],
   "usage": {
-   "input_tokens": 6035,
-   "output_tokens": 2876
+   "input_tokens": 7862,
+   "output_tokens": 2577
   }
  },
  "strategist": [
   {
    "output": {
-    "from_brand": "Sports",
-    "to_brand": "Electronics",
+    "from_brand": "Fashion",
+    "to_brand": "Beauty",
     "channel": "email",
-    "discount": 0.0,
+    "discount": 0.1,
     "is_test": false,
     "test_reason": "",
-    "learning_note": "Across 12 past Sports to Electronics sends, the message effect measured 0.989 pp against the 1.19 pp planning assumption. Email has been the steady performer (8 campaigns), and the manager's 10% discount ceiling is respected because no discount is proposed.",
-    "expected_incremental_gross_margin_aed": 7602,
-    "expected_net_margin_aed": 7549,
-    "eligible_audience": 10589,
-    "control_group_share": 0.5,
-    "measurable": false,
-    "rationale": "A no-discount email has the best expected net margin of all options compared, and it passes policy. Every discounted option does worse because Electronics margin is only 20%. For example, email at 5% has a gap_vs_best_aed of 2877, and email at 10% is negative. The discount premium over the best no-discount option is 0.0, so no discount is justified. The 50% control group is not measurable on its own because the audience is too small to detect the expected lift. The result will be read as directional and counted in the programme-level result.",
+    "learning_note": "Across 12 past Fashion->Beauty campaigns, email did slightly worse than planned (learned channel effect -0.191), and Beauty discounts lifted uplift less than the planning assumption (learned 0.077 vs 0.1). A 10% email discount still came out best, and the manager's rule that 10% off is the ceiling rules out 15%.",
+    "expected_incremental_gross_margin_aed": 17568,
+    "expected_net_margin_aed": 17424,
+    "eligible_audience": 16019,
+    "control_group_share": 0.1,
+    "measurable": true,
+    "rationale": "Email with 10% off has the highest expected net margin of the options compared. It beats the best no-discount option (email at 0%) by a discount premium of AED 3380, so the discount is justified. A 10% control group keeps the result measurable, and the action passes all policy checks.",
     "alternatives": [
-     {
-      "channel": "sms",
-      "discount": 0.0,
-      "expected_net_margin_aed": 6956,
-      "gap_vs_best_aed": 593,
-      "why_not": "It reaches a smaller audience (8345) and has a send cost of 501 AED. It is 0.92 of the best option's net margin, and its chance of beating email is 0.34. It has only 2 campaigns of history. It did not qualify as the test candidate this week."
-     },
-     {
-      "channel": "app_push",
-      "discount": 0.0,
-      "expected_net_margin_aed": 5901,
-      "gap_vs_best_aed": 1648,
-      "why_not": "Only 6057 customers are eligible because of app consent. It is 0.78 of the best option's net margin, and its chance of beating email is 0.13."
-     },
-     {
-      "channel": "whatsapp",
-      "discount": 0.0,
-      "expected_net_margin_aed": 4061,
-      "gap_vs_best_aed": 3488,
-      "why_not": "It has the smallest eligible audience (5311), a send cost of 664 AED, and no history. It is 0.54 of the best option's net margin."
-     },
      {
       "channel": "email",
       "discount": 0.05,
-      "expected_net_margin_aed": 4672,
-      "gap_vs_best_aed": 2877,
-      "why_not": "The discount cost of 7642 AED outweighs the extra conversions it brings. It is 0.62 of the best option's net margin."
+      "expected_net_margin_aed": 15724,
+      "gap_vs_best_aed": 1700,
+      "why_not": "It reaches 0.9 of the best option's net margin, and compare_options gives only a 0.19 chance that it beats the best. It is not offered as a test because compare_options did not mark it a test candidate."
+     },
+     {
+      "channel": "sms",
+      "discount": 0.1,
+      "expected_net_margin_aed": 14220,
+      "gap_vs_best_aed": 3204,
+      "why_not": "The eligible audience is smaller (12,400) and the send cost is AED 1339. It reaches only 0.82 of the best option's net margin."
+     },
+     {
+      "channel": "email",
+      "discount": 0.0,
+      "expected_net_margin_aed": 14044,
+      "gap_vs_best_aed": 3380,
+      "why_not": "It is the best no-discount option, but the 10% discount adds a premium of AED 3380 over it."
+     },
+     {
+      "channel": "email",
+      "discount": 0.15,
+      "expected_net_margin_aed": 17195,
+      "gap_vs_best_aed": 0,
+      "why_not": "The manager rejected 15% off as too high (10% is the ceiling this quarter), so compare_options flags it as conflicting with manager feedback."
+     },
+     {
+      "channel": "sms",
+      "discount": 0.0,
+      "expected_net_margin_aed": 11934,
+      "gap_vs_best_aed": 5490,
+      "why_not": "It is the second no-discount channel compared. It reaches only 0.68 of the best option's net margin and carries a send cost of AED 1265."
      }
     ],
-    "message_en": "Hi {first_name}, thank you for shopping with us at our Sports store. If you are looking for new tech, our Electronics store has a range we think you may enjoy.",
-    "message_ar": "مرحباً {first_name}، شكراً لتسوقك من متجرنا الرياضي. إذا كنت تبحث عن أجهزة جديدة، يسعدنا أن تتعرف على تشكيلتنا في متجر الإلكترونيات."
+    "message_en": "Hi {first_name}, thank you for shopping with our Fashion store. We'd love you to discover our Beauty store, and you can enjoy 10% off your first Beauty purchase.",
+    "message_ar": "مرحبًا {first_name}، شكرًا لتسوقك من متجر الأزياء لدينا. يسعدنا أن تكتشف متجر الجمال، ويمكنك الاستمتاع بخصم 10% على أول عملية شراء منه."
    },
    "trace": [
     {
      "tool": "past_campaigns",
      "input": {
-      "from_brand": "Sports",
-      "to_brand": "Electronics"
+      "from_brand": "Fashion",
+      "to_brand": "Beauty"
      },
      "output": {
       "campaigns_so_far": 36,
@@ -348,170 +430,170 @@
       "campaigns": [
        {
         "week": 1,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
-        "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.01182,
-        "measured_uplift": 0.0093,
-        "uplift_se": 0.00311,
-        "incremental_gross_margin_aed": 21439.0,
+        "discount": 0.1,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.02007,
+        "measured_uplift": 0.0219,
+        "uplift_se": 0.00288,
+        "incremental_gross_margin_aed": 28891.0,
         "significant": true
        },
        {
         "week": 2,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
-        "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00972,
-        "measured_uplift": 0.0084,
-        "uplift_se": 0.00254,
-        "incremental_gross_margin_aed": 10412.0,
+        "discount": 0.1,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.02172,
+        "measured_uplift": 0.0147,
+        "uplift_se": 0.00345,
+        "incremental_gross_margin_aed": 18730.0,
         "significant": true
        },
        {
         "week": 3,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
-        "discount": 0.0,
+        "discount": 0.1,
         "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00896,
-        "measured_uplift": 0.0043,
-        "uplift_se": 0.00248,
-        "incremental_gross_margin_aed": 4952.0,
-        "significant": false
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01896,
+        "measured_uplift": 0.0163,
+        "uplift_se": 0.00312,
+        "incremental_gross_margin_aed": 22741.0,
+        "significant": true
        },
        {
         "week": 4,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
-        "channel": "email",
-        "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00725,
-        "measured_uplift": 0.0033,
-        "uplift_se": 0.00272,
-        "incremental_gross_margin_aed": 4144.0,
-        "significant": false
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
+        "channel": "sms",
+        "discount": 0.1,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01968,
+        "measured_uplift": 0.0182,
+        "uplift_se": 0.0039,
+        "incremental_gross_margin_aed": 13622.0,
+        "significant": true
        },
        {
         "week": 5,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
         "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00634,
-        "measured_uplift": 0.0092,
-        "uplift_se": 0.00243,
-        "incremental_gross_margin_aed": 7696.0,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.00883,
+        "measured_uplift": 0.0121,
+        "uplift_se": 0.00255,
+        "incremental_gross_margin_aed": 19423.0,
         "significant": true
        },
        {
         "week": 6,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
         "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00701,
-        "measured_uplift": 0.0097,
-        "uplift_se": 0.00251,
-        "incremental_gross_margin_aed": 9892.0,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01142,
+        "measured_uplift": 0.0093,
+        "uplift_se": 0.00365,
+        "incremental_gross_margin_aed": 17827.0,
         "significant": true
        },
        {
         "week": 7,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
-        "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00747,
-        "measured_uplift": 0.0097,
-        "uplift_se": 0.00253,
-        "incremental_gross_margin_aed": 10346.0,
+        "discount": 0.05,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01449,
+        "measured_uplift": 0.0105,
+        "uplift_se": 0.00366,
+        "incremental_gross_margin_aed": 15644.0,
         "significant": true
        },
        {
         "week": 8,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
         "channel": "email",
-        "discount": 0.0,
-        "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00779,
-        "measured_uplift": 0.0101,
-        "uplift_se": 0.00251,
-        "incremental_gross_margin_aed": 8752.0,
-        "significant": true
+        "discount": 0.05,
+        "is_test": true,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01402,
+        "measured_uplift": 0.0093,
+        "uplift_se": 0.00352,
+        "incremental_gross_margin_aed": 10197.0,
+        "significant": false
        },
        {
         "week": 9,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
-        "channel": "sms",
-        "discount": 0.0,
-        "is_test": true,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.00918,
-        "measured_uplift": 0.0115,
-        "uplift_se": 0.00281,
-        "incremental_gross_margin_aed": 8111.0,
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
+        "channel": "email",
+        "discount": 0.1,
+        "is_test": false,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01708,
+        "measured_uplift": 0.0172,
+        "uplift_se": 0.00299,
+        "incremental_gross_margin_aed": 18523.0,
         "significant": true
        },
        {
         "week": 10,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
-        "channel": "sms",
-        "discount": 0.0,
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
+        "channel": "email",
+        "discount": 0.1,
         "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.01136,
-        "measured_uplift": 0.0066,
-        "uplift_se": 0.00299,
-        "incremental_gross_margin_aed": 7687.0,
-        "significant": false
-       },
-       {
-        "week": 11,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
-        "channel": "app_push",
-        "discount": 0.0,
-        "is_test": true,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.0096,
-        "measured_uplift": 0.0151,
-        "uplift_se": 0.00326,
-        "incremental_gross_margin_aed": 8817.0,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01715,
+        "measured_uplift": 0.0164,
+        "uplift_se": 0.00312,
+        "incremental_gross_margin_aed": 18917.0,
         "significant": true
        },
        {
-        "week": 12,
-        "from_brand": "Sports",
-        "to_brand": "Electronics",
-        "channel": "app_push",
-        "discount": 0.0,
+        "week": 11,
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
+        "channel": "email",
+        "discount": 0.1,
         "is_test": false,
-        "pair": "Sports->Electronics",
-        "predicted_uplift": 0.01328,
-        "measured_uplift": 0.0061,
-        "uplift_se": 0.00371,
-        "incremental_gross_margin_aed": 7332.0,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01703,
+        "measured_uplift": 0.0112,
+        "uplift_se": 0.00366,
+        "incremental_gross_margin_aed": 10010.0,
+        "significant": false
+       },
+       {
+        "week": 12,
+        "from_brand": "Fashion",
+        "to_brand": "Beauty",
+        "channel": "email",
+        "discount": 0.1,
+        "is_test": false,
+        "pair": "Fashion->Beauty",
+        "predicted_uplift": 0.01641,
+        "measured_uplift": 0.022,
+        "uplift_se": 0.0026,
+        "incremental_gross_margin_aed": 21692.0,
         "significant": true
        }
       ],
@@ -659,31 +741,31 @@
     {
      "tool": "pair_detail",
      "input": {
-      "from_brand": "Sports",
-      "to_brand": "Electronics"
+      "from_brand": "Fashion",
+      "to_brand": "Beauty"
      },
      "output": {
-      "from_brand": "Sports",
-      "to_brand": "Electronics",
-      "affinity_lift": 2.19,
-      "audience_size": 17582,
-      "audience_definition": "Sports customers active in the last 90 days who have never bought Electronics",
-      "natural_90d_cross_rate": 0.0191,
-      "to_brand_avg_basket_aed": 900.0,
-      "to_brand_gross_margin": 0.2,
+      "from_brand": "Fashion",
+      "to_brand": "Beauty",
+      "affinity_lift": 2.07,
+      "audience_size": 26616,
+      "audience_definition": "Fashion customers active in the last 90 days who have never bought Beauty",
+      "natural_90d_cross_rate": 0.0192,
+      "to_brand_avg_basket_aed": 180.0,
+      "to_brand_gross_margin": 0.6,
       "language_mix": {
-       "en": 0.65,
-       "ar": 0.35
+       "en": 0.64,
+       "ar": 0.36
       },
       "city_mix": {
-       "Dubai": 0.45,
+       "Dubai": 0.46,
        "Abu Dhabi": 0.3,
        "Sharjah": 0.15,
        "Al Ain": 0.1
       },
       "consent_rates": {
        "email": 0.7,
-       "sms": 0.55,
+       "sms": 0.54,
        "app_push": 0.4,
        "whatsapp": 0.35
       }
@@ -692,8 +774,8 @@
     {
      "tool": "compare_options",
      "input": {
-      "from_brand": "Sports",
-      "to_brand": "Electronics",
+      "from_brand": "Fashion",
+      "to_brand": "Beauty",
       "options": [
        {
         "channel": "email",
@@ -725,27 +807,11 @@
        },
        {
         "channel": "sms",
-        "discount": 0.05
-       },
-       {
-        "channel": "sms",
         "discount": 0.1
-       },
-       {
-        "channel": "sms",
-        "discount": 0.15
-       },
-       {
-        "channel": "app_push",
-        "discount": 0.05
        },
        {
         "channel": "app_push",
         "discount": 0.1
-       },
-       {
-        "channel": "whatsapp",
-        "discount": 0.05
        },
        {
         "channel": "whatsapp",
@@ -757,117 +823,211 @@
       "options": [
        {
         "channel": "email",
-        "discount": 0.0,
+        "discount": 0.1,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 10589,
-        "expected_incremental_gross_margin_aed": 7602.0,
-        "send_cost_aed": 53.0,
-        "expected_net_margin_aed": 7549.0,
+        "eligible_audience": 16019,
+        "expected_incremental_gross_margin_aed": 17568.0,
+        "send_cost_aed": 144.0,
+        "expected_net_margin_aed": 17424.0,
         "net_margin_range_90_aed": [
-         6183.0,
-         8914.0
+         15117.0,
+         19731.0
         ],
-        "times_tried": 8,
-        "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.5,
-        "measurable": false,
+        "times_tried": 7,
+        "expected_discount_cost_aed": 9493.0,
+        "control_group_share": 0.1,
+        "measurable": true,
         "gap_vs_best_aed": 0.0,
         "share_of_best": 1.0,
         "chance_better_than_best": null,
         "test_candidate": false
        },
        {
-        "channel": "sms",
-        "discount": 0.0,
+        "channel": "email",
+        "discount": 0.15,
         "passes_policy": true,
         "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8345,
-        "expected_incremental_gross_margin_aed": 7456.0,
-        "send_cost_aed": 501.0,
-        "expected_net_margin_aed": 6956.0,
-        "net_margin_range_90_aed": [
-         4932.0,
-         8980.0
+        "conflicts_with_manager_feedback": [
+         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
         ],
-        "times_tried": 2,
-        "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 593.0,
-        "share_of_best": 0.92,
-        "chance_better_than_best": 0.34,
+        "eligible_audience": 16019,
+        "expected_incremental_gross_margin_aed": 17339.0,
+        "send_cost_aed": 144.0,
+        "expected_net_margin_aed": 17195.0,
+        "net_margin_range_90_aed": [
+         13589.0,
+         20801.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 15745.0,
+        "control_group_share": 0.1,
+        "measurable": true,
+        "gap_vs_best_aed": null,
+        "share_of_best": null,
+        "chance_better_than_best": null,
         "test_candidate": false
        },
        {
-        "channel": "app_push",
+        "channel": "email",
+        "discount": 0.05,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 16019,
+        "expected_incremental_gross_margin_aed": 15860.0,
+        "send_cost_aed": 136.0,
+        "expected_net_margin_aed": 15724.0,
+        "net_margin_range_90_aed": [
+         13439.0,
+         18008.0
+        ],
+        "times_tried": 2,
+        "expected_discount_cost_aed": 4009.0,
+        "control_group_share": 0.15,
+        "measurable": true,
+        "gap_vs_best_aed": 1700.0,
+        "share_of_best": 0.9,
+        "chance_better_than_best": 0.19,
+        "test_candidate": false
+       },
+       {
+        "channel": "sms",
+        "discount": 0.1,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 12400,
+        "expected_incremental_gross_margin_aed": 15559.0,
+        "send_cost_aed": 1339.0,
+        "expected_net_margin_aed": 14220.0,
+        "net_margin_range_90_aed": [
+         11057.0,
+         17384.0
+        ],
+        "times_tried": 1,
+        "expected_discount_cost_aed": 7740.0,
+        "control_group_share": 0.1,
+        "measurable": true,
+        "gap_vs_best_aed": 3204.0,
+        "share_of_best": 0.82,
+        "chance_better_than_best": 0.09,
+        "test_candidate": false
+       },
+       {
+        "channel": "email",
         "discount": 0.0,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 6057,
-        "expected_incremental_gross_margin_aed": 5901.0,
-        "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 5901.0,
+        "eligible_audience": 16019,
+        "expected_incremental_gross_margin_aed": 14180.0,
+        "send_cost_aed": 136.0,
+        "expected_net_margin_aed": 14044.0,
         "net_margin_range_90_aed": [
-         3959.0,
-         7843.0
+         9714.0,
+         18373.0
         ],
         "times_tried": 2,
         "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 1648.0,
-        "share_of_best": 0.78,
+        "control_group_share": 0.15,
+        "measurable": true,
+        "gap_vs_best_aed": 3380.0,
+        "share_of_best": 0.81,
         "chance_better_than_best": 0.13,
         "test_candidate": false
        },
        {
-        "channel": "email",
-        "discount": 0.05,
+        "channel": "sms",
+        "discount": 0.0,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 10589,
-        "expected_incremental_gross_margin_aed": 4725.0,
-        "send_cost_aed": 53.0,
-        "expected_net_margin_aed": 4672.0,
+        "eligible_audience": 12400,
+        "expected_incremental_gross_margin_aed": 13198.0,
+        "send_cost_aed": 1265.0,
+        "expected_net_margin_aed": 11934.0,
         "net_margin_range_90_aed": [
-         431.0,
-         8912.0
+         7342.0,
+         16525.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 7642.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 2877.0,
-        "share_of_best": 0.62,
-        "chance_better_than_best": 0.14,
+        "expected_discount_cost_aed": 0.0,
+        "control_group_share": 0.15,
+        "measurable": true,
+        "gap_vs_best_aed": 5490.0,
+        "share_of_best": 0.68,
+        "chance_better_than_best": 0.04,
         "test_candidate": false
        },
        {
-        "channel": "sms",
-        "discount": 0.05,
+        "channel": "app_push",
+        "discount": 0.1,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8345,
-        "expected_incremental_gross_margin_aed": 4823.0,
-        "send_cost_aed": 501.0,
-        "expected_net_margin_aed": 4322.0,
+        "eligible_audience": 9210,
+        "expected_incremental_gross_margin_aed": 11546.0,
+        "send_cost_aed": 0.0,
+        "expected_net_margin_aed": 11546.0,
         "net_margin_range_90_aed": [
-         741.0,
-         7902.0
+         8635.0,
+         14457.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 6389.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 3227.0,
+        "expected_discount_cost_aed": 5556.0,
+        "control_group_share": 0.15,
+        "measurable": true,
+        "gap_vs_best_aed": 5878.0,
+        "share_of_best": 0.66,
+        "chance_better_than_best": 0.0,
+        "test_candidate": false
+       },
+       {
+        "channel": "app_push",
+        "discount": 0.0,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 9210,
+        "expected_incremental_gross_margin_aed": 9940.0,
+        "send_cost_aed": 0.0,
+        "expected_net_margin_aed": 9940.0,
+        "net_margin_range_90_aed": [
+         6196.0,
+         13685.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 0.0,
+        "control_group_share": 0.2,
+        "measurable": true,
+        "gap_vs_best_aed": 7484.0,
         "share_of_best": 0.57,
-        "chance_better_than_best": 0.08,
+        "chance_better_than_best": 0.0,
+        "test_candidate": false
+       },
+       {
+        "channel": "whatsapp",
+        "discount": 0.1,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 8109,
+        "expected_incremental_gross_margin_aed": 9019.0,
+        "send_cost_aed": 1622.0,
+        "expected_net_margin_aed": 7398.0,
+        "net_margin_range_90_aed": [
+         2950.0,
+         11845.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 4494.0,
+        "control_group_share": 0.2,
+        "measurable": true,
+        "gap_vs_best_aed": 10026.0,
+        "share_of_best": 0.42,
+        "chance_better_than_best": 0.0,
         "test_candidate": false
        },
        {
@@ -876,282 +1036,43 @@
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 5311,
-        "expected_incremental_gross_margin_aed": 4725.0,
-        "send_cost_aed": 664.0,
-        "expected_net_margin_aed": 4061.0,
+        "eligible_audience": 8109,
+        "expected_incremental_gross_margin_aed": 7587.0,
+        "send_cost_aed": 1520.0,
+        "expected_net_margin_aed": 6066.0,
         "net_margin_range_90_aed": [
-         506.0,
-         7616.0
+         904.0,
+         11228.0
         ],
         "times_tried": 0,
         "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 3488.0,
-        "share_of_best": 0.54,
-        "chance_better_than_best": 0.07,
-        "test_candidate": false
-       },
-       {
-        "channel": "app_push",
-        "discount": 0.05,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 6057,
-        "expected_incremental_gross_margin_aed": 3867.0,
-        "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 3867.0,
-        "net_margin_range_90_aed": [
-         1099.0,
-         6635.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 4759.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 3682.0,
-        "share_of_best": 0.51,
-        "chance_better_than_best": 0.02,
-        "test_candidate": false
-       },
-       {
-        "channel": "whatsapp",
-        "discount": 0.05,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 5311,
-        "expected_incremental_gross_margin_aed": 3054.0,
-        "send_cost_aed": 664.0,
-        "expected_net_margin_aed": 2390.0,
-        "net_margin_range_90_aed": [
-         -982.0,
-         5761.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 4061.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 5159.0,
-        "share_of_best": 0.32,
-        "chance_better_than_best": 0.01,
-        "test_candidate": false
-       },
-       {
-        "channel": "app_push",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 6057,
-        "expected_incremental_gross_margin_aed": 470.0,
-        "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 470.0,
-        "net_margin_range_90_aed": [
-         -2814.0,
-         3755.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 10881.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 7079.0,
-        "share_of_best": 0.06,
+        "control_group_share": 0.25,
+        "measurable": true,
+        "gap_vs_best_aed": 11358.0,
+        "share_of_best": 0.35,
         "chance_better_than_best": 0.0,
-        "test_candidate": false
-       },
-       {
-        "channel": "sms",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8345,
-        "expected_incremental_gross_margin_aed": 311.0,
-        "send_cost_aed": 501.0,
-        "expected_net_margin_aed": -189.0,
-        "net_margin_range_90_aed": [
-         -4630.0,
-         4251.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 14655.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 7738.0,
-        "share_of_best": -0.03,
-        "chance_better_than_best": 0.0,
-        "test_candidate": false
-       },
-       {
-        "channel": "whatsapp",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 5311,
-        "expected_incremental_gross_margin_aed": 188.0,
-        "send_cost_aed": 664.0,
-        "expected_net_margin_aed": -476.0,
-        "net_margin_range_90_aed": [
-         -3752.0,
-         2800.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 9316.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 8025.0,
-        "share_of_best": -0.06,
-        "chance_better_than_best": 0.0,
-        "test_candidate": false
-       },
-       {
-        "channel": "email",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 10589,
-        "expected_incremental_gross_margin_aed": -535.0,
-        "send_cost_aed": 53.0,
-        "expected_net_margin_aed": -588.0,
-        "net_margin_range_90_aed": [
-         -6117.0,
-         4941.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 17666.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": 8137.0,
-        "share_of_best": -0.08,
-        "chance_better_than_best": 0.01,
-        "test_candidate": false
-       },
-       {
-        "channel": "sms",
-        "discount": 0.15,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [
-         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
-        ],
-        "eligible_audience": 8345,
-        "expected_incremental_gross_margin_aed": -6077.0,
-        "send_cost_aed": 501.0,
-        "expected_net_margin_aed": -6578.0,
-        "net_margin_range_90_aed": [
-         -9860.0,
-         -3296.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 24798.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": null,
-        "share_of_best": null,
-        "chance_better_than_best": null,
-        "test_candidate": false
-       },
-       {
-        "channel": "email",
-        "discount": 0.15,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [
-         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
-        ],
-        "eligible_audience": 10589,
-        "expected_incremental_gross_margin_aed": -8177.0,
-        "send_cost_aed": 53.0,
-        "expected_net_margin_aed": -8230.0,
-        "net_margin_range_90_aed": [
-         -12359.0,
-         -4101.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 30072.0,
-        "control_group_share": 0.5,
-        "measurable": false,
-        "gap_vs_best_aed": null,
-        "share_of_best": null,
-        "chance_better_than_best": null,
         "test_candidate": false
        }
       ],
       "ranked_by": "expected net margin (incremental gross margin minus send cost)",
       "best": {
        "channel": "email",
-       "discount": 0.0
+       "discount": 0.1
       },
       "best_no_discount": {
        "channel": "email",
        "discount": 0.0
       },
-      "discount_premium_over_best_no_discount_aed": 0.0,
+      "discount_premium_over_best_no_discount_aed": 3380.0,
       "suggested_test": null,
       "tests_left_this_week": 1,
       "test_rules": "at most 1 test a week; a test must have at least 15% chance of beating the best-known option and cost at most 40% of its expected margin"
      }
-    },
-    {
-     "tool": "check_policy",
-     "input": {
-      "from_brand": "Sports",
-      "to_brand": "Electronics",
-      "channel": "email",
-      "discount": 0
-     },
-     "output": {
-      "passed": true,
-      "violations": [],
-      "audience_before_rules": 17582,
-      "eligible_audience": 10589,
-      "excluded_by_rule": {
-       "no_consent": 5347,
-       "contacted_recently": 2027,
-       "contact_cap": 403,
-       "global_holdout_not_contacted": 1723
-      },
-      "estimate_for_eligible": {
-       "from_brand": "Sports",
-       "to_brand": "Electronics",
-       "channel": "email",
-       "discount": 0.0,
-       "treated": 5294,
-       "assumed_uplift_pp": 0.8,
-       "uplift_range_90_pp": [
-        0.65,
-        0.94
-       ],
-       "estimate_source": "learned from 36 past campaigns (8 on email to Electronics)",
-       "expected_incremental_conversions": 42.2,
-       "expected_incremental_gross_margin_aed": 7602.0,
-       "send_cost_aed": 53.0,
-       "expected_net_margin_aed": 7549.0,
-       "net_margin_range_90_aed": [
-        6183.0,
-        8914.0
-       ],
-       "expected_discount_cost_aed": 0.0,
-       "control_group": {
-        "holdout_share": 0.5,
-        "measurable": false,
-        "reason": "audience too small to detect the expected lift even with a 50% control group: combine with another week or widen the audience"
-       },
-       "margin_withheld_by_control_aed": 7602.0,
-       "note": "estimate before sending; the real number comes from the control group after sending"
-      },
-      "manager_feedback_conflicts": []
-     }
     }
    ],
    "usage": {
-    "input_tokens": 30012,
-    "output_tokens": 1624
+    "input_tokens": 17973,
+    "output_tokens": 1559
    }
   },
   {
@@ -1162,45 +1083,45 @@
     "discount": 0.1,
     "is_test": false,
     "test_reason": "",
-    "learning_note": "Past Kids->Home campaigns show Home shoppers respond to discounts more than planned, and the measured message effect (1.198) is a little below the planning assumption (1.29). Email at 10% has been tried 5 times with consistently significant results, and the manager's 10% ceiling rules out 15%.",
+    "learning_note": "Past Kids→Home campaigns show Home discounts working better than planned (learned discount effect 0.162 vs 0.1 assumed), while the pair's message effect (1.198) came in below the 1.29 planning assumption. The manager's week-3 feedback that 10% is the ceiling rules out 15%.",
     "expected_incremental_gross_margin_aed": 18615,
     "expected_net_margin_aed": 18557,
     "eligible_audience": 6761,
     "control_group_share": 0.15,
     "measurable": true,
-    "rationale": "Email with 10% off has the highest expected net margin among options that respect the manager's 10% ceiling. It beats the best no-discount option (email, 0%) by AED 11699 (discount_premium_over_best_no_discount_aed). The 15% control group is measurable, and no test option is available this week (suggested_test is null).",
+    "rationale": "Email at 10% off has the highest expected net margin of the options compared, at AED 18,557 (90% range 16,231 to 20,883). It beats the best no-discount option (email, 0%) by a discount premium of AED 11,699, so the discount earns its place. The 15% control group makes the result measurable. No option met the test rules this week, so I'm using the best-known option.",
     "alternatives": [
-     {
-      "channel": "sms",
-      "discount": 0.1,
-      "expected_net_margin_aed": 15397,
-      "gap_vs_best_aed": 3160,
-      "why_not": "Reaches fewer customers (5286 eligible), costs more to send, and has only a 0.07 chance of beating email at 10%."
-     },
      {
       "channel": "email",
       "discount": 0.05,
       "expected_net_margin_aed": 15205,
       "gap_vs_best_aed": 3352,
-      "why_not": "Costs less in discount but earns less margin, at 0.82 of the best option's net margin, with only a 0.04 chance of beating it."
+      "why_not": "Lower net margin than 10% off. The chance it beats the best is 0.04."
+     },
+     {
+      "channel": "sms",
+      "discount": 0.1,
+      "expected_net_margin_aed": 15397,
+      "gap_vs_best_aed": 3160,
+      "why_not": "Reaches a smaller audience (5,286) and has higher send cost. The chance it beats the best is 0.07, so it does not qualify as a test."
      },
      {
       "channel": "email",
       "discount": 0.0,
       "expected_net_margin_aed": 6858,
       "gap_vs_best_aed": 11699,
-      "why_not": "Best no-discount option, but it reaches only 0.37 of the best option's margin. Its 50% control group would be larger, but it is flagged as not measurable."
+      "why_not": "Best no-discount option, but it earns far less. Its control group would also be 0.5 and it is not measurable."
      },
      {
       "channel": "email",
       "discount": 0.15,
       "expected_net_margin_aed": 18862,
       "gap_vs_best_aed": 0,
-      "why_not": "Conflicts with manager feedback (week 3): 10% off is the ceiling this quarter, so it cannot be proposed."
+      "why_not": "Conflicts with manager feedback: 10% off is the ceiling this quarter."
      }
     ],
-    "message_en": "Hi {first_name}, thank you for shopping with us at our Kids store. As a family favourite, you're invited to enjoy 10% off your first visit to our Home store.",
-    "message_ar": "مرحباً {first_name}، شكراً لتسوقك معنا في متجر الأطفال. ندعوك للاستمتاع بخصم 10% على أول زيارة لك إلى متجر المنزل."
+    "message_en": "Hi {first_name}, our Kids store family is invited to explore our Home store. Enjoy 10% off your first Home purchase.",
+    "message_ar": "مرحباً {first_name}، ندعوك وعائلتك من متجر الأطفال لاكتشاف متجر المنزل لدينا. استمتع بخصم 10% على أول عملية شراء من المنزل."
    },
    "trace": [
     {
@@ -2022,81 +1943,118 @@
       "tests_left_this_week": 1,
       "test_rules": "at most 1 test a week; a test must have at least 15% chance of beating the best-known option and cost at most 40% of its expected margin"
      }
+    },
+    {
+     "tool": "check_policy",
+     "input": {
+      "from_brand": "Kids",
+      "to_brand": "Home",
+      "channel": "email",
+      "discount": 0.1
+     },
+     "output": {
+      "passed": true,
+      "violations": [],
+      "audience_before_rules": 11414,
+      "eligible_audience": 6761,
+      "excluded_by_rule": {
+       "no_consent": 3495,
+       "contacted_recently": 1392,
+       "contact_cap": 299,
+       "global_holdout_not_contacted": 1150
+      },
+      "estimate_for_eligible": {
+       "from_brand": "Kids",
+       "to_brand": "Home",
+       "channel": "email",
+       "discount": 0.1,
+       "treated": 5746,
+       "assumed_uplift_pp": 2.63,
+       "uplift_range_90_pp": [
+        2.37,
+        2.89
+       ],
+       "estimate_source": "learned from 36 past campaigns (11 on email to Home)",
+       "expected_incremental_conversions": 151.0,
+       "expected_incremental_gross_margin_aed": 18615.0,
+       "send_cost_aed": 57.0,
+       "expected_net_margin_aed": 18557.0,
+       "net_margin_range_90_aed": [
+        16231.0,
+        20883.0
+       ],
+       "expected_discount_cost_aed": 11967.0,
+       "control_group": {
+        "holdout_share": 0.15,
+        "measurable": true,
+        "reason": "smallest control group with 80% power to detect the expected lift"
+       },
+       "margin_withheld_by_control_aed": 4198.0,
+       "note": "estimate before sending; the real number comes from the control group after sending"
+      },
+      "manager_feedback_conflicts": []
+     }
     }
    ],
    "usage": {
-    "input_tokens": 13452,
-    "output_tokens": 1504
+    "input_tokens": 30727,
+    "output_tokens": 1569
    }
   },
   {
    "output": {
-    "from_brand": "Fashion",
-    "to_brand": "Beauty",
+    "from_brand": "Sports",
+    "to_brand": "Electronics",
     "channel": "email",
-    "discount": 0.1,
+    "discount": 0.0,
     "is_test": false,
-    "test_reason": "No option is marked test_candidate (suggested_test is null), so the test slot is not used.",
-    "learning_note": "Past campaigns show the Beauty discount effect is a little weaker than planned (learned 0.077 against an assumed 0.1) and email has the most history (30 campaigns), but email with 10% off is still the best option; the manager's week 3 feedback that 10% is the ceiling rules out 15%.",
-    "expected_incremental_gross_margin_aed": 17568,
-    "expected_net_margin_aed": 17424,
-    "eligible_audience": 16019,
-    "control_group_share": 0.1,
-    "measurable": true,
-    "rationale": "Email with 10% off ranks first on expected net margin, and its discount premium over the best no-discount option (email, 0%) is 3380 AED, so the discount earns its place. The 10% control group makes the result measurable. Email has the lowest send cost of the channels with reach, and it was tried 7 times at this discount.",
+    "test_reason": "No test this week. compare_options marked no option as a test_candidate (suggested_test is null), so I'm using the best option.",
+    "learning_note": "Email to Electronics has been tried 8 times and the learned email effect is slightly below plan. The learned Sports→Electronics message effect (0.989 pp) is also below the 1.19 pp planning assumption. Even so, email without a discount is still the best option after send cost.",
+    "expected_incremental_gross_margin_aed": 7602,
+    "expected_net_margin_aed": 7549,
+    "eligible_audience": 10589,
+    "control_group_share": 0.5,
+    "measurable": false,
+    "rationale": "Email with no discount has the highest expected net margin (AED 7,549) and is the only option with no gap to the best. Electronics margin is thin at 0.2, so discounts cost more than they bring in: compare_options shows discount_premium_over_best_no_discount_aed of 0.0, and the 5% email option nets AED 4,672. The 10% and 15% options are worse still, and 15% also conflicts with the manager's 10% ceiling.",
     "alternatives": [
      {
-      "channel": "email",
-      "discount": 0.05,
-      "expected_net_margin_aed": 15724,
-      "gap_vs_best_aed": 1700,
-      "why_not": "Share of best is 0.9. It earns less than 10% off, and the chance it is better than best is only 0.19."
-     },
-     {
-      "channel": "email",
-      "discount": 0.0,
-      "expected_net_margin_aed": 14044,
-      "gap_vs_best_aed": 3380,
-      "why_not": "This is the best no-discount option. It sits 3380 AED below email at 10% off (share of best 0.81)."
-     },
-     {
       "channel": "sms",
       "discount": 0.0,
-      "expected_net_margin_aed": 11934,
-      "gap_vs_best_aed": 5490,
-      "why_not": "This is the no-discount SMS option. It has a smaller eligible audience (12400) and a higher send cost, with a share of best of 0.68."
-     },
-     {
-      "channel": "sms",
-      "discount": 0.1,
-      "expected_net_margin_aed": 14220,
-      "gap_vs_best_aed": 3204,
-      "why_not": "The send cost is 1339 AED and the audience is smaller (12400), so the share of best is only 0.82."
+      "expected_net_margin_aed": 6956,
+      "gap_vs_best_aed": 593,
+      "why_not": "Its share of the best is 0.92, but SMS send cost is AED 501 against AED 53 for email. The chance it beats email is only 0.34, and its eligible audience is smaller at 8,345."
      },
      {
       "channel": "app_push",
-      "discount": 0.1,
-      "expected_net_margin_aed": 11546,
-      "gap_vs_best_aed": 5878,
-      "why_not": "Only 9210 customers can be reached, so the share of best is 0.66."
+      "discount": 0.0,
+      "expected_net_margin_aed": 5901,
+      "gap_vs_best_aed": 1648,
+      "why_not": "Only 6,057 customers are eligible because app push consent is low. Its share of the best is 0.78, and the chance it beats email is 0.13."
+     },
+     {
+      "channel": "email",
+      "discount": 0.05,
+      "expected_net_margin_aed": 4672,
+      "gap_vs_best_aed": 2877,
+      "why_not": "The AED 7,642 discount cost outweighs any extra conversions. The discount premium over the best no-discount option is not positive."
      },
      {
       "channel": "whatsapp",
-      "discount": 0.1,
-      "expected_net_margin_aed": 7398,
-      "gap_vs_best_aed": 10026,
-      "why_not": "Reach is the smallest (8109) and the send cost is 1622 AED, so the share of best is 0.42."
+      "discount": 0.0,
+      "expected_net_margin_aed": 4061,
+      "gap_vs_best_aed": 3488,
+      "why_not": "WhatsApp has the smallest eligible audience (5,311) and the highest send cost (AED 664). It has never been tried for this pair."
      }
     ],
-    "message_en": "Hi {first_name}, as a Fashion store customer, we'd love you to discover our Beauty store. Enjoy 10% off your first Beauty purchase with us.",
-    "message_ar": "مرحباً {first_name}، يسعدنا أن تتعرّف بصفتك من عملاء متجر الأزياء على متجر الجمال لدينا. استمتع بخصم 10% على أول عملية شراء لك من متجر الجمال."
+    "message_en": "Hi {first_name}, thank you for being part of our Sports store community. Our Electronics store has a range we think you may enjoy exploring.",
+    "message_ar": "مرحباً {first_name}، شكراً لكونك جزءاً من مجتمع متجرنا الرياضي. يسعدنا أن تستكشف تشكيلة متجر الإلكترونيات لدينا."
    },
    "trace": [
     {
      "tool": "past_campaigns",
      "input": {
-      "from_brand": "Fashion",
-      "to_brand": "Beauty"
+      "from_brand": "Sports",
+      "to_brand": "Electronics"
      },
      "output": {
       "campaigns_so_far": 36,
@@ -2105,170 +2063,170 @@
       "campaigns": [
        {
         "week": 1,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
-        "discount": 0.1,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.02007,
-        "measured_uplift": 0.0219,
-        "uplift_se": 0.00288,
-        "incremental_gross_margin_aed": 28891.0,
+        "discount": 0.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.01182,
+        "measured_uplift": 0.0093,
+        "uplift_se": 0.00311,
+        "incremental_gross_margin_aed": 21439.0,
         "significant": true
        },
        {
         "week": 2,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
-        "discount": 0.1,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.02172,
-        "measured_uplift": 0.0147,
-        "uplift_se": 0.00345,
-        "incremental_gross_margin_aed": 18730.0,
+        "discount": 0.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00972,
+        "measured_uplift": 0.0084,
+        "uplift_se": 0.00254,
+        "incremental_gross_margin_aed": 10412.0,
         "significant": true
        },
        {
         "week": 3,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
-        "discount": 0.1,
+        "discount": 0.0,
         "is_test": false,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01896,
-        "measured_uplift": 0.0163,
-        "uplift_se": 0.00312,
-        "incremental_gross_margin_aed": 22741.0,
-        "significant": true
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00896,
+        "measured_uplift": 0.0043,
+        "uplift_se": 0.00248,
+        "incremental_gross_margin_aed": 4952.0,
+        "significant": false
        },
        {
         "week": 4,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
-        "channel": "sms",
-        "discount": 0.1,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01968,
-        "measured_uplift": 0.0182,
-        "uplift_se": 0.0039,
-        "incremental_gross_margin_aed": 13622.0,
-        "significant": true
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
+        "channel": "email",
+        "discount": 0.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00725,
+        "measured_uplift": 0.0033,
+        "uplift_se": 0.00272,
+        "incremental_gross_margin_aed": 4144.0,
+        "significant": false
        },
        {
         "week": 5,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
         "discount": 0.0,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.00883,
-        "measured_uplift": 0.0121,
-        "uplift_se": 0.00255,
-        "incremental_gross_margin_aed": 19423.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00634,
+        "measured_uplift": 0.0092,
+        "uplift_se": 0.00243,
+        "incremental_gross_margin_aed": 7696.0,
         "significant": true
        },
        {
         "week": 6,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
         "discount": 0.0,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01142,
-        "measured_uplift": 0.0093,
-        "uplift_se": 0.00365,
-        "incremental_gross_margin_aed": 17827.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00701,
+        "measured_uplift": 0.0097,
+        "uplift_se": 0.00251,
+        "incremental_gross_margin_aed": 9892.0,
         "significant": true
        },
        {
         "week": 7,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
-        "discount": 0.05,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01449,
-        "measured_uplift": 0.0105,
-        "uplift_se": 0.00366,
-        "incremental_gross_margin_aed": 15644.0,
+        "discount": 0.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00747,
+        "measured_uplift": 0.0097,
+        "uplift_se": 0.00253,
+        "incremental_gross_margin_aed": 10346.0,
         "significant": true
        },
        {
         "week": 8,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
         "channel": "email",
-        "discount": 0.05,
-        "is_test": true,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01402,
-        "measured_uplift": 0.0093,
-        "uplift_se": 0.00352,
-        "incremental_gross_margin_aed": 10197.0,
-        "significant": false
+        "discount": 0.0,
+        "is_test": false,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00779,
+        "measured_uplift": 0.0101,
+        "uplift_se": 0.00251,
+        "incremental_gross_margin_aed": 8752.0,
+        "significant": true
        },
        {
         "week": 9,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
-        "channel": "email",
-        "discount": 0.1,
-        "is_test": false,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01708,
-        "measured_uplift": 0.0172,
-        "uplift_se": 0.00299,
-        "incremental_gross_margin_aed": 18523.0,
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
+        "channel": "sms",
+        "discount": 0.0,
+        "is_test": true,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.00918,
+        "measured_uplift": 0.0115,
+        "uplift_se": 0.00281,
+        "incremental_gross_margin_aed": 8111.0,
         "significant": true
        },
        {
         "week": 10,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
-        "channel": "email",
-        "discount": 0.1,
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
+        "channel": "sms",
+        "discount": 0.0,
         "is_test": false,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01715,
-        "measured_uplift": 0.0164,
-        "uplift_se": 0.00312,
-        "incremental_gross_margin_aed": 18917.0,
-        "significant": true
-       },
-       {
-        "week": 11,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
-        "channel": "email",
-        "discount": 0.1,
-        "is_test": false,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01703,
-        "measured_uplift": 0.0112,
-        "uplift_se": 0.00366,
-        "incremental_gross_margin_aed": 10010.0,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.01136,
+        "measured_uplift": 0.0066,
+        "uplift_se": 0.00299,
+        "incremental_gross_margin_aed": 7687.0,
         "significant": false
        },
        {
+        "week": 11,
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
+        "channel": "app_push",
+        "discount": 0.0,
+        "is_test": true,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.0096,
+        "measured_uplift": 0.0151,
+        "uplift_se": 0.00326,
+        "incremental_gross_margin_aed": 8817.0,
+        "significant": true
+       },
+       {
         "week": 12,
-        "from_brand": "Fashion",
-        "to_brand": "Beauty",
-        "channel": "email",
-        "discount": 0.1,
+        "from_brand": "Sports",
+        "to_brand": "Electronics",
+        "channel": "app_push",
+        "discount": 0.0,
         "is_test": false,
-        "pair": "Fashion->Beauty",
-        "predicted_uplift": 0.01641,
-        "measured_uplift": 0.022,
-        "uplift_se": 0.0026,
-        "incremental_gross_margin_aed": 21692.0,
+        "pair": "Sports->Electronics",
+        "predicted_uplift": 0.01328,
+        "measured_uplift": 0.0061,
+        "uplift_se": 0.00371,
+        "incremental_gross_margin_aed": 7332.0,
         "significant": true
        }
       ],
@@ -2416,31 +2374,31 @@
     {
      "tool": "pair_detail",
      "input": {
-      "from_brand": "Fashion",
-      "to_brand": "Beauty"
+      "from_brand": "Sports",
+      "to_brand": "Electronics"
      },
      "output": {
-      "from_brand": "Fashion",
-      "to_brand": "Beauty",
-      "affinity_lift": 2.07,
-      "audience_size": 26616,
-      "audience_definition": "Fashion customers active in the last 90 days who have never bought Beauty",
-      "natural_90d_cross_rate": 0.0192,
-      "to_brand_avg_basket_aed": 180.0,
-      "to_brand_gross_margin": 0.6,
+      "from_brand": "Sports",
+      "to_brand": "Electronics",
+      "affinity_lift": 2.19,
+      "audience_size": 17582,
+      "audience_definition": "Sports customers active in the last 90 days who have never bought Electronics",
+      "natural_90d_cross_rate": 0.0191,
+      "to_brand_avg_basket_aed": 900.0,
+      "to_brand_gross_margin": 0.2,
       "language_mix": {
-       "en": 0.64,
-       "ar": 0.36
+       "en": 0.65,
+       "ar": 0.35
       },
       "city_mix": {
-       "Dubai": 0.46,
+       "Dubai": 0.45,
        "Abu Dhabi": 0.3,
        "Sharjah": 0.15,
        "Al Ain": 0.1
       },
       "consent_rates": {
        "email": 0.7,
-       "sms": 0.54,
+       "sms": 0.55,
        "app_push": 0.4,
        "whatsapp": 0.35
       }
@@ -2449,8 +2407,8 @@
     {
      "tool": "compare_options",
      "input": {
-      "from_brand": "Fashion",
-      "to_brand": "Beauty",
+      "from_brand": "Sports",
+      "to_brand": "Electronics",
       "options": [
        {
         "channel": "email",
@@ -2522,144 +2480,94 @@
       "options": [
        {
         "channel": "email",
-        "discount": 0.1,
+        "discount": 0.0,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 16019,
-        "expected_incremental_gross_margin_aed": 17568.0,
-        "send_cost_aed": 144.0,
-        "expected_net_margin_aed": 17424.0,
+        "eligible_audience": 10589,
+        "expected_incremental_gross_margin_aed": 7602.0,
+        "send_cost_aed": 53.0,
+        "expected_net_margin_aed": 7549.0,
         "net_margin_range_90_aed": [
-         15117.0,
-         19731.0
+         6183.0,
+         8914.0
         ],
-        "times_tried": 7,
-        "expected_discount_cost_aed": 9493.0,
-        "control_group_share": 0.1,
-        "measurable": true,
+        "times_tried": 8,
+        "expected_discount_cost_aed": 0.0,
+        "control_group_share": 0.5,
+        "measurable": false,
         "gap_vs_best_aed": 0.0,
         "share_of_best": 1.0,
         "chance_better_than_best": null,
         "test_candidate": false
        },
        {
-        "channel": "email",
-        "discount": 0.15,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [
-         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
-        ],
-        "eligible_audience": 16019,
-        "expected_incremental_gross_margin_aed": 17339.0,
-        "send_cost_aed": 144.0,
-        "expected_net_margin_aed": 17195.0,
-        "net_margin_range_90_aed": [
-         13589.0,
-         20801.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 15745.0,
-        "control_group_share": 0.1,
-        "measurable": true,
-        "gap_vs_best_aed": null,
-        "share_of_best": null,
-        "chance_better_than_best": null,
-        "test_candidate": false
-       },
-       {
-        "channel": "email",
-        "discount": 0.05,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 16019,
-        "expected_incremental_gross_margin_aed": 15860.0,
-        "send_cost_aed": 136.0,
-        "expected_net_margin_aed": 15724.0,
-        "net_margin_range_90_aed": [
-         13439.0,
-         18008.0
-        ],
-        "times_tried": 2,
-        "expected_discount_cost_aed": 4009.0,
-        "control_group_share": 0.15,
-        "measurable": true,
-        "gap_vs_best_aed": 1700.0,
-        "share_of_best": 0.9,
-        "chance_better_than_best": 0.19,
-        "test_candidate": false
-       },
-       {
         "channel": "sms",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 12400,
-        "expected_incremental_gross_margin_aed": 15559.0,
-        "send_cost_aed": 1339.0,
-        "expected_net_margin_aed": 14220.0,
-        "net_margin_range_90_aed": [
-         11057.0,
-         17384.0
-        ],
-        "times_tried": 1,
-        "expected_discount_cost_aed": 7740.0,
-        "control_group_share": 0.1,
-        "measurable": true,
-        "gap_vs_best_aed": 3204.0,
-        "share_of_best": 0.82,
-        "chance_better_than_best": 0.09,
-        "test_candidate": false
-       },
-       {
-        "channel": "email",
         "discount": 0.0,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 16019,
-        "expected_incremental_gross_margin_aed": 14180.0,
-        "send_cost_aed": 136.0,
-        "expected_net_margin_aed": 14044.0,
+        "eligible_audience": 8345,
+        "expected_incremental_gross_margin_aed": 7456.0,
+        "send_cost_aed": 501.0,
+        "expected_net_margin_aed": 6956.0,
         "net_margin_range_90_aed": [
-         9714.0,
-         18373.0
+         4932.0,
+         8980.0
         ],
         "times_tried": 2,
         "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.15,
-        "measurable": true,
-        "gap_vs_best_aed": 3380.0,
-        "share_of_best": 0.81,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 593.0,
+        "share_of_best": 0.92,
+        "chance_better_than_best": 0.34,
+        "test_candidate": false
+       },
+       {
+        "channel": "app_push",
+        "discount": 0.0,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 6057,
+        "expected_incremental_gross_margin_aed": 5901.0,
+        "send_cost_aed": 0.0,
+        "expected_net_margin_aed": 5901.0,
+        "net_margin_range_90_aed": [
+         3959.0,
+         7843.0
+        ],
+        "times_tried": 2,
+        "expected_discount_cost_aed": 0.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 1648.0,
+        "share_of_best": 0.78,
         "chance_better_than_best": 0.13,
         "test_candidate": false
        },
        {
-        "channel": "sms",
-        "discount": 0.15,
+        "channel": "email",
+        "discount": 0.05,
         "passes_policy": true,
         "violations": [],
-        "conflicts_with_manager_feedback": [
-         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
-        ],
-        "eligible_audience": 12400,
-        "expected_incremental_gross_margin_aed": 15186.0,
-        "send_cost_aed": 1339.0,
-        "expected_net_margin_aed": 13847.0,
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 10589,
+        "expected_incremental_gross_margin_aed": 4725.0,
+        "send_cost_aed": 53.0,
+        "expected_net_margin_aed": 4672.0,
         "net_margin_range_90_aed": [
-         10246.0,
-         17448.0
+         431.0,
+         8912.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 12776.0,
-        "control_group_share": 0.1,
-        "measurable": true,
-        "gap_vs_best_aed": null,
-        "share_of_best": null,
-        "chance_better_than_best": null,
+        "expected_discount_cost_aed": 7642.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 2877.0,
+        "share_of_best": 0.62,
+        "chance_better_than_best": 0.14,
         "test_candidate": false
        },
        {
@@ -2668,44 +2576,90 @@
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 12400,
-        "expected_incremental_gross_margin_aed": 15156.0,
-        "send_cost_aed": 1339.0,
-        "expected_net_margin_aed": 13816.0,
+        "eligible_audience": 8345,
+        "expected_incremental_gross_margin_aed": 4823.0,
+        "send_cost_aed": 501.0,
+        "expected_net_margin_aed": 4322.0,
         "net_margin_range_90_aed": [
-         10313.0,
-         17320.0
+         741.0,
+         7902.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 3482.0,
-        "control_group_share": 0.1,
-        "measurable": true,
-        "gap_vs_best_aed": 3608.0,
-        "share_of_best": 0.79,
+        "expected_discount_cost_aed": 6389.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 3227.0,
+        "share_of_best": 0.57,
         "chance_better_than_best": 0.08,
         "test_candidate": false
        },
        {
-        "channel": "sms",
+        "channel": "whatsapp",
         "discount": 0.0,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 12400,
-        "expected_incremental_gross_margin_aed": 13198.0,
-        "send_cost_aed": 1265.0,
-        "expected_net_margin_aed": 11934.0,
+        "eligible_audience": 5311,
+        "expected_incremental_gross_margin_aed": 4725.0,
+        "send_cost_aed": 664.0,
+        "expected_net_margin_aed": 4061.0,
         "net_margin_range_90_aed": [
-         7342.0,
-         16525.0
+         506.0,
+         7616.0
         ],
         "times_tried": 0,
         "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.15,
-        "measurable": true,
-        "gap_vs_best_aed": 5490.0,
-        "share_of_best": 0.68,
-        "chance_better_than_best": 0.04,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 3488.0,
+        "share_of_best": 0.54,
+        "chance_better_than_best": 0.07,
+        "test_candidate": false
+       },
+       {
+        "channel": "app_push",
+        "discount": 0.05,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 6057,
+        "expected_incremental_gross_margin_aed": 3867.0,
+        "send_cost_aed": 0.0,
+        "expected_net_margin_aed": 3867.0,
+        "net_margin_range_90_aed": [
+         1099.0,
+         6635.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 4759.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 3682.0,
+        "share_of_best": 0.51,
+        "chance_better_than_best": 0.02,
+        "test_candidate": false
+       },
+       {
+        "channel": "whatsapp",
+        "discount": 0.05,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 5311,
+        "expected_incremental_gross_margin_aed": 3054.0,
+        "send_cost_aed": 664.0,
+        "expected_net_margin_aed": 2390.0,
+        "net_margin_range_90_aed": [
+         -982.0,
+         5761.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 4061.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 5159.0,
+        "share_of_best": 0.32,
+        "chance_better_than_best": 0.01,
         "test_candidate": false
        },
        {
@@ -2714,43 +2668,89 @@
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 9210,
-        "expected_incremental_gross_margin_aed": 11546.0,
+        "eligible_audience": 6057,
+        "expected_incremental_gross_margin_aed": 470.0,
         "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 11546.0,
+        "expected_net_margin_aed": 470.0,
         "net_margin_range_90_aed": [
-         8635.0,
-         14457.0
+         -2814.0,
+         3755.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 5556.0,
-        "control_group_share": 0.15,
-        "measurable": true,
-        "gap_vs_best_aed": 5878.0,
-        "share_of_best": 0.66,
+        "expected_discount_cost_aed": 10881.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 7079.0,
+        "share_of_best": 0.06,
         "chance_better_than_best": 0.0,
         "test_candidate": false
        },
        {
-        "channel": "app_push",
-        "discount": 0.05,
+        "channel": "sms",
+        "discount": 0.1,
         "passes_policy": true,
         "violations": [],
         "conflicts_with_manager_feedback": [],
-        "eligible_audience": 9210,
-        "expected_incremental_gross_margin_aed": 11326.0,
-        "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 11326.0,
+        "eligible_audience": 8345,
+        "expected_incremental_gross_margin_aed": 311.0,
+        "send_cost_aed": 501.0,
+        "expected_net_margin_aed": -189.0,
         "net_margin_range_90_aed": [
-         8172.0,
-         14480.0
+         -4630.0,
+         4251.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 2505.0,
-        "control_group_share": 0.15,
-        "measurable": true,
-        "gap_vs_best_aed": 6098.0,
-        "share_of_best": 0.65,
+        "expected_discount_cost_aed": 14655.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 7738.0,
+        "share_of_best": -0.03,
+        "chance_better_than_best": 0.0,
+        "test_candidate": false
+       },
+       {
+        "channel": "whatsapp",
+        "discount": 0.1,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 5311,
+        "expected_incremental_gross_margin_aed": 188.0,
+        "send_cost_aed": 664.0,
+        "expected_net_margin_aed": -476.0,
+        "net_margin_range_90_aed": [
+         -3752.0,
+         2800.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 9316.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 8025.0,
+        "share_of_best": -0.06,
+        "chance_better_than_best": 0.0,
+        "test_candidate": false
+       },
+       {
+        "channel": "email",
+        "discount": 0.1,
+        "passes_policy": true,
+        "violations": [],
+        "conflicts_with_manager_feedback": [],
+        "eligible_audience": 10589,
+        "expected_incremental_gross_margin_aed": -535.0,
+        "send_cost_aed": 53.0,
+        "expected_net_margin_aed": -588.0,
+        "net_margin_range_90_aed": [
+         -6117.0,
+         4941.0
+        ],
+        "times_tried": 0,
+        "expected_discount_cost_aed": 17666.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": 8137.0,
+        "share_of_best": -0.08,
         "chance_better_than_best": 0.01,
         "test_candidate": false
        },
@@ -2762,67 +2762,21 @@
         "conflicts_with_manager_feedback": [
          "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
         ],
-        "eligible_audience": 9210,
-        "expected_incremental_gross_margin_aed": 11221.0,
+        "eligible_audience": 6057,
+        "expected_incremental_gross_margin_aed": -4289.0,
         "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 11221.0,
+        "expected_net_margin_aed": -4289.0,
         "net_margin_range_90_aed": [
-         8136.0,
-         14306.0
+         -6692.0,
+         -1885.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 9151.0,
-        "control_group_share": 0.15,
-        "measurable": true,
+        "expected_discount_cost_aed": 18365.0,
+        "control_group_share": 0.5,
+        "measurable": false,
         "gap_vs_best_aed": null,
         "share_of_best": null,
         "chance_better_than_best": null,
-        "test_candidate": false
-       },
-       {
-        "channel": "app_push",
-        "discount": 0.0,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 9210,
-        "expected_incremental_gross_margin_aed": 9940.0,
-        "send_cost_aed": 0.0,
-        "expected_net_margin_aed": 9940.0,
-        "net_margin_range_90_aed": [
-         6196.0,
-         13685.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.2,
-        "measurable": true,
-        "gap_vs_best_aed": 7484.0,
-        "share_of_best": 0.57,
-        "chance_better_than_best": 0.0,
-        "test_candidate": false
-       },
-       {
-        "channel": "whatsapp",
-        "discount": 0.1,
-        "passes_policy": true,
-        "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8109,
-        "expected_incremental_gross_margin_aed": 9019.0,
-        "send_cost_aed": 1622.0,
-        "expected_net_margin_aed": 7398.0,
-        "net_margin_range_90_aed": [
-         2950.0,
-         11845.0
-        ],
-        "times_tried": 0,
-        "expected_discount_cost_aed": 4494.0,
-        "control_group_share": 0.2,
-        "measurable": true,
-        "gap_vs_best_aed": 10026.0,
-        "share_of_best": 0.42,
-        "chance_better_than_best": 0.0,
         "test_candidate": false
        },
        {
@@ -2833,124 +2787,179 @@
         "conflicts_with_manager_feedback": [
          "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
         ],
-        "eligible_audience": 8109,
-        "expected_incremental_gross_margin_aed": 8805.0,
-        "send_cost_aed": 1622.0,
-        "expected_net_margin_aed": 7183.0,
+        "eligible_audience": 5311,
+        "expected_incremental_gross_margin_aed": -3873.0,
+        "send_cost_aed": 664.0,
+        "expected_net_margin_aed": -4536.0,
         "net_margin_range_90_aed": [
-         2938.0,
-         11428.0
+         -6783.0,
+         -2290.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 7419.0,
-        "control_group_share": 0.2,
-        "measurable": true,
+        "expected_discount_cost_aed": 15766.0,
+        "control_group_share": 0.5,
+        "measurable": false,
         "gap_vs_best_aed": null,
         "share_of_best": null,
         "chance_better_than_best": null,
         "test_candidate": false
        },
        {
-        "channel": "whatsapp",
-        "discount": 0.05,
+        "channel": "sms",
+        "discount": 0.15,
         "passes_policy": true,
         "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8109,
-        "expected_incremental_gross_margin_aed": 8782.0,
-        "send_cost_aed": 1622.0,
-        "expected_net_margin_aed": 7160.0,
+        "conflicts_with_manager_feedback": [
+         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
+        ],
+        "eligible_audience": 8345,
+        "expected_incremental_gross_margin_aed": -6077.0,
+        "send_cost_aed": 501.0,
+        "expected_net_margin_aed": -6578.0,
         "net_margin_range_90_aed": [
-         2318.0,
-         12003.0
+         -9860.0,
+         -3296.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 2021.0,
-        "control_group_share": 0.2,
-        "measurable": true,
-        "gap_vs_best_aed": 10264.0,
-        "share_of_best": 0.41,
-        "chance_better_than_best": 0.0,
+        "expected_discount_cost_aed": 24798.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": null,
+        "share_of_best": null,
+        "chance_better_than_best": null,
         "test_candidate": false
        },
        {
-        "channel": "whatsapp",
-        "discount": 0.0,
+        "channel": "email",
+        "discount": 0.15,
         "passes_policy": true,
         "violations": [],
-        "conflicts_with_manager_feedback": [],
-        "eligible_audience": 8109,
-        "expected_incremental_gross_margin_aed": 7587.0,
-        "send_cost_aed": 1520.0,
-        "expected_net_margin_aed": 6066.0,
+        "conflicts_with_manager_feedback": [
+         "Week 3: manager rejected a 15% discount as too high. Margin pressure this quarter: 10% off is our ceiling."
+        ],
+        "eligible_audience": 10589,
+        "expected_incremental_gross_margin_aed": -8177.0,
+        "send_cost_aed": 53.0,
+        "expected_net_margin_aed": -8230.0,
         "net_margin_range_90_aed": [
-         904.0,
-         11228.0
+         -12359.0,
+         -4101.0
         ],
         "times_tried": 0,
-        "expected_discount_cost_aed": 0.0,
-        "control_group_share": 0.25,
-        "measurable": true,
-        "gap_vs_best_aed": 11358.0,
-        "share_of_best": 0.35,
-        "chance_better_than_best": 0.0,
+        "expected_discount_cost_aed": 30072.0,
+        "control_group_share": 0.5,
+        "measurable": false,
+        "gap_vs_best_aed": null,
+        "share_of_best": null,
+        "chance_better_than_best": null,
         "test_candidate": false
        }
       ],
       "ranked_by": "expected net margin (incremental gross margin minus send cost)",
       "best": {
        "channel": "email",
-       "discount": 0.1
+       "discount": 0.0
       },
       "best_no_discount": {
        "channel": "email",
        "discount": 0.0
       },
-      "discount_premium_over_best_no_discount_aed": 3380.0,
+      "discount_premium_over_best_no_discount_aed": 0.0,
       "suggested_test": null,
       "tests_left_this_week": 1,
       "test_rules": "at most 1 test a week; a test must have at least 15% chance of beating the best-known option and cost at most 40% of its expected margin"
      }
+    },
+    {
+     "tool": "check_policy",
+     "input": {
+      "from_brand": "Sports",
+      "to_brand": "Electronics",
+      "channel": "email",
+      "discount": 0
+     },
+     "output": {
+      "passed": true,
+      "violations": [],
+      "audience_before_rules": 17582,
+      "eligible_audience": 10589,
+      "excluded_by_rule": {
+       "no_consent": 5347,
+       "contacted_recently": 2027,
+       "contact_cap": 403,
+       "global_holdout_not_contacted": 1723
+      },
+      "estimate_for_eligible": {
+       "from_brand": "Sports",
+       "to_brand": "Electronics",
+       "channel": "email",
+       "discount": 0.0,
+       "treated": 5294,
+       "assumed_uplift_pp": 0.8,
+       "uplift_range_90_pp": [
+        0.65,
+        0.94
+       ],
+       "estimate_source": "learned from 36 past campaigns (8 on email to Electronics)",
+       "expected_incremental_conversions": 42.2,
+       "expected_incremental_gross_margin_aed": 7602.0,
+       "send_cost_aed": 53.0,
+       "expected_net_margin_aed": 7549.0,
+       "net_margin_range_90_aed": [
+        6183.0,
+        8914.0
+       ],
+       "expected_discount_cost_aed": 0.0,
+       "control_group": {
+        "holdout_share": 0.5,
+        "measurable": false,
+        "reason": "audience too small to detect the expected lift even with a 50% control group: combine with another week or widen the audience"
+       },
+       "margin_withheld_by_control_aed": 7602.0,
+       "note": "estimate before sending; the real number comes from the control group after sending"
+      },
+      "manager_feedback_conflicts": []
+     }
     }
    ],
    "usage": {
-    "input_tokens": 13601,
-    "output_tokens": 1727
+    "input_tokens": 30791,
+    "output_tokens": 1707
    }
   }
  ],
  "meta": {
-  "created": "2026-12-06T16:58:07",
+  "created": "2026-12-06T17:05:54",
   "model": "claude-sonnet-5-5",
-  "seconds": 57.8,
+  "seconds": 56.7,
   "usage": {
-   "input_tokens": 63100,
-   "output_tokens": 7731
+   "input_tokens": 87353,
+   "output_tokens": 7412
   },
-  "cost_usd": 0.2035,
+  "cost_usd": 0.2488,
   "week": 13,
   "campaigns_in_memory": 36,
   "checks": {
    "analyst": {
-    "numbers_stated": 35,
-    "unsupported": [
-     6000.0
-    ],
-    "faithful": false
+    "numbers_stated": 41,
+    "unsupported": [],
+    "faithful": true
    },
    "strategist": [
     {
-     "numbers_stated": 35,
+     "numbers_stated": 28,
      "unsupported": [],
      "faithful": true
     },
     {
-     "numbers_stated": 26,
-     "unsupported": [],
-     "faithful": true
+     "numbers_stated": 27,
+     "unsupported": [
+      -3.0
+     ],
+     "faithful": false
     },
     {
-     "numbers_stated": 36,
+     "numbers_stated": 32,
      "unsupported": [],
      "faithful": true
     }
