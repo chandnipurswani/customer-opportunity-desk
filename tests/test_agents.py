@@ -68,3 +68,8 @@ def test_compare_options_gives_gaps_so_agents_never_subtract(eng):
 def test_faithfulness_accepts_percentages_of_small_rates():
     r = {"output": {"t": "about 1.98% cross over"}, "trace": [{"output": {"natural_90d_cross_rate": 0.0198}}]}
     assert A.faithfulness(r)["faithful"]
+
+
+def test_number_check_reads_ranges_as_ranges_not_negative_numbers():
+    from desk.agents import _numbers
+    assert _numbers("over weeks 1-3, a drop of -3.5 points") == {1.0, 3.0, -3.5}
