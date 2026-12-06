@@ -107,6 +107,24 @@ class Engine:
         out.sort(key=lambda r: -r["affinity_lift"])
         return out
 
+    def compare_pairs(self, pairs: list[dict]) -> dict:
+        """Side-by-side comparison of store pairs: each pair's affinity lift and audience, its rank on each, and its
+        difference from the first pair listed, so the agents never subtract or compare numbers themselves."""
+        stats = {(r["from_brand"], r["to_brand"]): r for r in self.brand_pair_stats(top=60)}
+        rows = [dict(stats[(p["from_brand"], p["to_brand"])]) for p in pairs if (p["from_brand"], p["to_brand"]) in stats]
+        if not rows:
+            return {"pairs": []}
+        ref = rows[0]
+        by_lift = sorted(rows, key=lambda r: -r["affinity_lift"])
+        by_aud = sorted(rows, key=lambda r: -r["audience_size"])
+        for r in rows:
+            r["rank_by_affinity_lift"] = by_lift.index(r) + 1
+            r["rank_by_audience"] = by_aud.index(r) + 1
+            r["audience_difference_vs_first"] = r["audience_size"] - ref["audience_size"]
+            r["audience_ratio_vs_first"] = round(r["audience_size"] / ref["audience_size"], 2) if ref["audience_size"] else None
+            r["lift_difference_vs_first"] = round(r["affinity_lift"] - ref["affinity_lift"], 2)
+        return {"first_pair": f"{ref['from_brand']}->{ref['to_brand']}", "pairs": rows}
+
     def pair_detail(self, from_brand: str, to_brand: str) -> dict:
         if (from_brand, to_brand) not in self._details:
             self._details[(from_brand, to_brand)] = self._pair_detail(from_brand, to_brand)

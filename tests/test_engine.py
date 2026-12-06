@@ -62,3 +62,11 @@ def test_estimate_never_reads_truth(eng, monkeypatch):
     before = eng.estimate_margin("Fashion", "Beauty", "email", 0.1)
     monkeypatch.setattr(TRUTH, "uplift_content_per_aff", 99.0)
     assert eng.estimate_margin("Fashion", "Beauty", "email", 0.1) == before
+
+
+def test_compare_pairs_gives_differences_so_agents_never_subtract(eng):
+    pairs = [{"from_brand": "Kids", "to_brand": "Home"}, {"from_brand": "Sports", "to_brand": "Electronics"}]
+    out = E.Engine.compare_pairs(eng, pairs)
+    a, b = out["pairs"]
+    assert b["audience_difference_vs_first"] == b["audience_size"] - a["audience_size"]
+    assert {a["rank_by_audience"], b["rank_by_audience"]} == {1, 2}

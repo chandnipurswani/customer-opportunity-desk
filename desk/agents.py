@@ -38,6 +38,8 @@ customers of one store who are likely to start shopping at another store in the 
 
 Rules:
 - Use the tools. Never calculate or estimate numbers yourself; every number you state must appear in a tool result.
+- Never add, subtract, divide, round or compare numbers yourself. To compare pairs, call compare_pairs and quote its
+  rank, difference and ratio fields; otherwise compare in words ("larger", "smaller").
 - Rank by a combination of affinity strength and audience size; explain the trade-off when they disagree.
 - Be honest about weak evidence. Say what you are unsure of.
 - Write for a busy manager: plain language, short sentences.
@@ -86,6 +88,11 @@ def tool_specs(names: list[str]) -> list[dict]:
         "pair_detail": {"description": "Evidence for one pair: audience, natural 90-day cross-purchase rate, "
                         "to_brand basket and margin, language and city mix, consent rates by channel.",
                         "input_schema": {"type": "object", "properties": pair, "required": list(pair)}},
+        "compare_pairs": {"description": "Compares several store pairs side by side: affinity lift, audience, rank on each, "
+                          "and each pair's difference and ratio vs the first pair listed. Use this instead of comparing "
+                          "numbers yourself.",
+                          "input_schema": {"type": "object", "properties": {"pairs": {"type": "array", "items": {
+                              "type": "object", "properties": pair, "required": list(pair)}}}, "required": ["pairs"]}},
         "check_policy": {"description": "Applies consent, contact-frequency, discount-ceiling, budget and global-holdout "
                          "rules for an action; returns eligible audience, exclusions, violations, and the planning "
                          "estimate of incremental gross margin and the control-group size for the eligible audience.",
@@ -111,6 +118,8 @@ def call_tool(engine: Engine, name: str, args: dict):
         return engine.pair_detail(args["from_brand"], args["to_brand"])
     if name == "compare_options":
         return engine.compare_options(args["from_brand"], args["to_brand"], args["options"])
+    if name == "compare_pairs":
+        return engine.compare_pairs(args["pairs"])
     if name == "past_campaigns":
         return engine.past_campaigns(args.get("from_brand"), args.get("to_brand"))
     if name == "check_policy":
@@ -249,7 +258,7 @@ def run_cycle(engine: Engine, mock: bool | None = None, progress: bool = False, 
             print("Analyst agent: looking for this week's cross-brand opportunities…", flush=True)
         analyst = run_agent(engine, ANALYST_SYSTEM,
                             f"It is {dt.date.today():%d %B %Y}. Find this week's top {TOP_N} cross-brand opportunities.",
-                            ["brand_pair_stats", "pair_detail"], progress=progress, model=model)
+                            ["brand_pair_stats", "pair_detail", "compare_pairs"], progress=progress, model=model)
     opps = analyst["output"]["opportunities"][:TOP_N]
     engine.plan_test([(o["from_brand"], o["to_brand"]) for o in opps], GRID)
     strategist = [plan_action(engine, o, mock, progress, model) for o in opps]

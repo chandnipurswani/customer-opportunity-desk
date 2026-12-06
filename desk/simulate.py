@@ -63,7 +63,7 @@ def run_arm(engine: Engine, weeks: int = 12, learn: bool = True, live: bool = Fa
             print(f"[{'learning' if learn else 'static'}{' live' if live else ''} world {seed}] week {w}", flush=True)
         if live:
             an = run_agent(engine, ANALYST_SYSTEM, f"Week {w}. Find this week's top {TOP_N} cross-brand opportunities.",
-                           ["brand_pair_stats", "pair_detail"], model=model)
+                           ["brand_pair_stats", "pair_detail", "compare_pairs"], model=model)
             cost += cost_usd(an["usage"], model or MODEL) or 0
         else:
             an = mock_analyst(engine)

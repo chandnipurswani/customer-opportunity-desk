@@ -69,7 +69,7 @@ Simplifications: each week's audience is a fresh cohort of the same size; the st
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                                  # 19 tests, no API key needed
+pytest -q                                  # 20 tests, no API key needed
 export ANTHROPIC_API_KEY=...               # for live agent runs
 python -m desk.agents                      # weekly agent run (starts from the desk's 12-week history)
 python -m desk.simulate                    # 12-week learning simulation, mock agents, ~5 min
