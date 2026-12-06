@@ -47,7 +47,12 @@ class Truth:
     affinity: np.ndarray = field(default_factory=_planted_affinity)
     base_rate_per_aff: float = 0.006       # 90-day natural cross-purchase rate per unit of affinity (sqrt-scaled)
     uplift_content_per_aff: float = 0.0025  # extra conversion from a relevant message, per unit of affinity
-    uplift_per_discount: float = 0.12       # extra conversion per 1.0 of discount (10% off -> +1.2pp)
+    uplift_per_discount: float = 0.12       # average extra conversion per 1.0 of discount (10% off -> +1.2pp)
+    # v2 (Dec 2026): stores differ in how much a discount moves their shoppers. Beauty is brand-led (discounts barely
+    # move it and cheapen the brand); Electronics is price-led. The planning assumption doesn't know this: the desk has
+    # to learn it from campaign results.
+    discount_sensitivity: dict = field(default_factory=lambda: {
+        "Fashion": 0.10, "Home": 0.16, "Sports": 0.12, "Beauty": 0.03, "Kids": 0.14, "Electronics": 0.22})
     channel_factor: dict = field(default_factory=lambda: {"email": 0.8, "sms": 1.0, "app_push": 1.1, "whatsapp": 1.3})
 
     def base_rate(self, a: str, b: str) -> float:
@@ -55,7 +60,8 @@ class Truth:
 
     def uplift(self, a: str, b: str, channel: str, discount: float) -> float:
         aff = self.affinity[B.index(a), B.index(b)]
-        return self.channel_factor[channel] * (self.uplift_content_per_aff * aff + self.uplift_per_discount * discount)
+        k = self.discount_sensitivity.get(b, self.uplift_per_discount)
+        return self.channel_factor[channel] * (self.uplift_content_per_aff * aff + k * discount)
 
     def true_pairs(self, threshold: float = 2.0) -> list[tuple[str, str]]:
         idx = np.argwhere(self.affinity >= threshold)

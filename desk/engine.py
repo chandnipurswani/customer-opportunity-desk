@@ -5,6 +5,8 @@ Tools exposed to the agents (see TOOLS at the bottom):
   pair_detail           the evidence for one pair: audience, natural cross-rate, basket, margin, languages
   estimate_margin       expected incremental gross margin for a proposed action (planning estimate)
   check_policy          consent, contact-frequency, discount and budget rules -> eligible audience
+  compare_options       several (channel, discount) options side by side, with test candidates and manager-feedback flags
+  past_campaigns        what the desk has already sent, measured results, manager feedback and what it learned
 The simulator and lift measurement run after a human approves (not agent tools).
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ from dataclasses import dataclass, asdict
 import numpy as np
 import pandas as pd
 
+from .learning import TEST_RULES, CampaignMemory, chance_better
 from .synthetic import B, TRUTH
 
 ACTIVE_DAYS = 90
@@ -71,9 +74,17 @@ class Engine:
         spend12 = self.tx[self.tx.days_ago <= 365].groupby("customer_id").amount_aed.sum().reindex(self.customers.index, fill_value=0)
         self.value_tier = pd.qcut(spend12.rank(method="first"), 3, labels=["Low value", "Mid value", "High value"]).astype(str)
         self.global_holdout = pd.Series((ids * 2654435761 % 1000) < POLICY["global_holdout"] * 1000, index=self.customers.index)
+        self.memory = CampaignMemory()           # empty memory = exactly the planning assumption
+        self._pair_stats = None
+        self._details: dict = {}
 
     # ------------------------------------------------------------------ tools
     def brand_pair_stats(self, top: int = 10) -> list[dict]:
+        if self._pair_stats is None:
+            self._pair_stats = self._compute_pair_stats()
+        return [dict(r) for r in self._pair_stats[:top]]
+
+    def _compute_pair_stats(self) -> list[dict]:
         """Directional affinity lift for A -> B, measured on customers who already shop 2+ brands:
         share of A-home customers who also bought B, divided by the share of all other customers who bought B.
         (Home brand = where a customer shops most; it is what makes the lift directional.)"""
@@ -94,9 +105,14 @@ class Engine:
                             "multi_brand_evidence_n": int(len(in_a)),
                             "audience_size": int(len(aud))})
         out.sort(key=lambda r: -r["affinity_lift"])
-        return out[:top]
+        return out
 
     def pair_detail(self, from_brand: str, to_brand: str) -> dict:
+        if (from_brand, to_brand) not in self._details:
+            self._details[(from_brand, to_brand)] = self._pair_detail(from_brand, to_brand)
+        return dict(self._details[(from_brand, to_brand)])
+
+    def _pair_detail(self, from_brand: str, to_brand: str) -> dict:
         aud = self._audience(from_brand, to_brand)
         c = self.customers.loc[aud]
         tb = self.brands.loc[to_brand]
@@ -120,10 +136,12 @@ class Engine:
 
     def estimate_margin(self, from_brand: str, to_brand: str, channel: str, discount: float,
                         audience_size: int | None = None) -> dict:
-        """Planning estimate BEFORE sending. Uses planning assumptions, never the true uplift."""
+        """Planning estimate BEFORE sending. Starts from the planning assumption and is updated by measured results of
+        past campaigns (see learning.py). Never uses the true uplift."""
         d = self.pair_detail(from_brand, to_brand)
         n = audience_size if audience_size is not None else d["audience_size"]
-        uplift = PLANNING["uplift_per_lift_point"] * max(d["affinity_lift"] - 1, 0) + PLANNING["uplift_per_discount"] * discount
+        uplift, uplift_sd = self.memory.predict(from_brand, to_brand, d["affinity_lift"], channel, discount)
+        uplift = max(uplift, 0.0)
         basket, gm, base = d["to_brand_avg_basket_aed"], d["to_brand_gross_margin"], d["natural_90d_cross_rate"]
         hold = plan_holdout(n, uplift, base, basket, gm, discount)
         n_treated = int(n * (1 - hold["holdout_share"]))
@@ -131,14 +149,25 @@ class Engine:
         # customers who would have bought anyway still redeem the discount: margin given away
         cannibal = n_treated * base * basket * discount
         disc_cost = n_treated * (base + uplift) * basket * discount
+        send = n_treated * SEND_COST.get(channel, 0)
+        margin = incr_margin - cannibal
+        margin_sd = n_treated * uplift_sd * basket * (gm - discount)
+        tried = self.memory.times_tried(channel=channel, to_store=to_brand)
         return {"from_brand": from_brand, "to_brand": to_brand, "channel": channel, "discount": discount,
                 "treated": n_treated, "assumed_uplift_pp": round(uplift * 100, 2),
+                "uplift_range_90_pp": [round(max(uplift - 1.645 * uplift_sd, 0) * 100, 2), round((uplift + 1.645 * uplift_sd) * 100, 2)],
+                "estimate_source": (f"learned from {len(self.memory.campaigns)} past campaigns ({tried} on {channel} to {to_brand})"
+                                    if self.memory.learn and self.memory.campaigns else "planning assumption (no campaign history yet)"),
                 "expected_incremental_conversions": round(n_treated * uplift, 1),
-                "expected_incremental_gross_margin_aed": round(incr_margin - cannibal, 0),
+                "expected_incremental_gross_margin_aed": round(margin, 0),
+                "send_cost_aed": round(send, 0),
+                "expected_net_margin_aed": round(margin - send, 0),
+                "net_margin_range_90_aed": [round(margin - send - 1.645 * margin_sd, 0), round(margin - send + 1.645 * margin_sd, 0)],
+                "_net_sd": margin_sd,
                 "expected_discount_cost_aed": round(disc_cost, 0),
                 "control_group": hold,
                 "margin_withheld_by_control_aed": round(n * hold["holdout_share"] * uplift * basket * (gm - discount), 0),
-                "note": "planning estimate from assumptions; the real number comes from the holdout after sending"}
+                "note": "estimate before sending; the real number comes from the control group after sending"}
 
     def check_policy(self, from_brand: str, to_brand: str, channel: str, discount: float) -> dict:
         aud = self._audience(from_brand, to_brand)
@@ -162,36 +191,97 @@ class Engine:
         if est and est["expected_discount_cost_aed"] > POLICY["campaign_budget_aed"]:
             violations.append(f"expected discount cost AED {est['expected_discount_cost_aed']:,.0f} above the "
                               f"AED {POLICY['campaign_budget_aed']:,} budget")
+        if est:
+            est = {k: v for k, v in est.items() if not k.startswith("_")}
         return {"passed": not violations, "violations": violations, "audience_before_rules": int(len(c)),
-                "eligible_audience": eligible, "excluded_by_rule": excluded, "estimate_for_eligible": est}
+                "eligible_audience": eligible, "excluded_by_rule": excluded, "estimate_for_eligible": est,
+                "manager_feedback_conflicts": self.memory.conflicts(from_brand, to_brand, channel, discount)}
 
     def compare_options(self, from_brand: str, to_brand: str, options: list[dict]) -> dict:
-        """Evaluate several (channel, discount) options side by side, including each option's gap to the best,
-        so the agents never have to subtract or compare numbers themselves."""
+        """Evaluate several (channel, discount) options side by side, ranked by expected net margin (after send cost),
+        with each option's gap to the best, how sure we are, past manager feedback it would repeat, and whether it is
+        worth using this week's test slot on it. The agents never compare numbers themselves."""
         rows = []
         for o in options:
             ch, disc = o["channel"], float(o["discount"])
             pol = self.check_policy(from_brand, to_brand, ch, disc)
-            est = pol["estimate_for_eligible"] or {}
+            est = None
+            if pol["passed"]:
+                est = self.estimate_margin(from_brand, to_brand, ch, disc, pol["eligible_audience"])
+            est = est or {}
             rows.append({"channel": ch, "discount": disc, "passes_policy": pol["passed"], "violations": pol["violations"],
+                         "conflicts_with_manager_feedback": pol["manager_feedback_conflicts"],
                          "eligible_audience": pol["eligible_audience"],
                          "expected_incremental_gross_margin_aed": est.get("expected_incremental_gross_margin_aed"),
+                         "send_cost_aed": est.get("send_cost_aed"),
+                         "expected_net_margin_aed": est.get("expected_net_margin_aed"),
+                         "net_margin_range_90_aed": est.get("net_margin_range_90_aed"),
+                         "times_tried": self.memory.times_tried(ch, to_brand, disc),
                          "expected_discount_cost_aed": est.get("expected_discount_cost_aed"),
                          "control_group_share": (est.get("control_group") or {}).get("holdout_share"),
-                         "measurable": (est.get("control_group") or {}).get("measurable")})
-        ok = [r for r in rows if r["passes_policy"]]
-        best = max(ok, key=lambda r: r["expected_incremental_gross_margin_aed"]) if ok else None
-        best_nd = max((r for r in ok if r["discount"] == 0), key=lambda r: r["expected_incremental_gross_margin_aed"], default=None)
+                         "measurable": (est.get("control_group") or {}).get("measurable"),
+                         "_sd": est.get("_net_sd", 0.0)})
+        ok = [r for r in rows if r["passes_policy"] and not r["conflicts_with_manager_feedback"]]
+        best = max(ok, key=lambda r: r["expected_net_margin_aed"]) if ok else None
+        best_nd = max((r for r in ok if r["discount"] == 0), key=lambda r: r["expected_net_margin_aed"], default=None)
+        tests_left = self.memory.tests_left if self.memory.learn else 0
         for r in rows:
-            r["gap_vs_best_aed"] = (round(best["expected_incremental_gross_margin_aed"] - r["expected_incremental_gross_margin_aed"], 0)
-                                    if best and r["passes_policy"] else None)
-            r["share_of_best"] = (round(r["expected_incremental_gross_margin_aed"] / best["expected_incremental_gross_margin_aed"], 2)
-                                  if best and r["passes_policy"] and best["expected_incremental_gross_margin_aed"] else None)
-        rows.sort(key=lambda r: -(r["expected_incremental_gross_margin_aed"] or -1e9))
-        return {"options": rows, "best": best and {"channel": best["channel"], "discount": best["discount"]},
+            usable = best and r["passes_policy"] and not r["conflicts_with_manager_feedback"]
+            r["gap_vs_best_aed"] = round(best["expected_net_margin_aed"] - r["expected_net_margin_aed"], 0) if usable else None
+            r["share_of_best"] = (round(r["expected_net_margin_aed"] / best["expected_net_margin_aed"], 2)
+                                  if usable and best["expected_net_margin_aed"] > 0 else None)
+            r["chance_better_than_best"] = (round(chance_better(r["expected_net_margin_aed"], r["_sd"],
+                                                                best["expected_net_margin_aed"], best["_sd"]), 2)
+                                            if usable and r is not best else None)
+            r["test_candidate"] = bool(usable and r is not best and tests_left > 0
+                                       and r["times_tried"] <= TEST_RULES["max_times_tried"]
+                                       and r["chance_better_than_best"] >= TEST_RULES["min_chance_better"]
+                                       and r["gap_vs_best_aed"] <= TEST_RULES["max_expected_cost_share"] * max(best["expected_net_margin_aed"], 0))
+        cands = [r for r in rows if r["test_candidate"]]
+        # most informative test = highest optimistic case (top of the 90% range): favours options we know least about
+        best_test = max(cands, key=lambda r: r["net_margin_range_90_aed"][1]) if cands else None
+        pt = self.memory.planned_test
+        if pt is not None:                       # this week's single test was already chosen across all pairs
+            best_test = next((r for r in cands if pt["from_brand"] == from_brand and pt["to_brand"] == to_brand
+                              and r["channel"] == pt["channel"] and r["discount"] == pt["discount"]), None)
+        for r in rows:
+            r["test_candidate"] = r is best_test          # at most one suggested test per pair
+            r.pop("_sd")
+        rows.sort(key=lambda r: -(r["expected_net_margin_aed"] if r["expected_net_margin_aed"] is not None else -1e9))
+        return {"options": rows, "ranked_by": "expected net margin (incremental gross margin minus send cost)",
+                "best": best and {"channel": best["channel"], "discount": best["discount"]},
                 "best_no_discount": best_nd and {"channel": best_nd["channel"], "discount": 0.0},
-                "discount_premium_over_best_no_discount_aed": (round(best["expected_incremental_gross_margin_aed"]
-                    - best_nd["expected_incremental_gross_margin_aed"], 0) if best and best_nd else None)}
+                "discount_premium_over_best_no_discount_aed": (round(best["expected_net_margin_aed"]
+                    - best_nd["expected_net_margin_aed"], 0) if best and best_nd else None),
+                "suggested_test": best_test and {"channel": best_test["channel"], "discount": best_test["discount"],
+                                                 "chance_better_than_best": best_test["chance_better_than_best"],
+                                                 "expected_cost_vs_best_aed": best_test["gap_vs_best_aed"]},
+                "tests_left_this_week": tests_left,
+                "test_rules": f"at most {TEST_RULES['max_tests_per_week']} test a week; a test must have at least "
+                              f"{TEST_RULES['min_chance_better']:.0%} chance of beating the best-known option and cost at most "
+                              f"{TEST_RULES['max_expected_cost_share']:.0%} of its expected margin"}
+
+    def plan_test(self, pairs: list[tuple[str, str]], options: list[dict]) -> dict | None:
+        """Pick this week's single test across all of the week's pairs: the candidate with the highest optimistic case.
+        Called once a week after the Analyst; compare_options then offers the test only on that pair."""
+        self.memory.planned_test = None
+        if not self.memory.learn or self.memory.tests_left == 0:
+            return None
+        best = None
+        for a, b in pairs:
+            t = self.compare_options(a, b, options)
+            if t["suggested_test"]:
+                row = next(r for r in t["options"] if r["channel"] == t["suggested_test"]["channel"]
+                           and r["discount"] == t["suggested_test"]["discount"])
+                if best is None or row["net_margin_range_90_aed"][1] > best["_ucb"]:
+                    best = {"from_brand": a, "to_brand": b, **t["suggested_test"], "_ucb": row["net_margin_range_90_aed"][1]}
+        self.memory.planned_test = best and {k: v for k, v in best.items() if k != "_ucb"}
+        return self.memory.planned_test
+
+    def past_campaigns(self, from_brand: str | None = None, to_brand: str | None = None) -> dict:
+        """What the desk has already sent and learned: measured results vs what was predicted, manager feedback,
+        and the learned message and discount effects compared with the planning assumption."""
+        return self.memory.history(from_brand, to_brand)
 
     def store_12m_margin_per_new_customer(self, store: str) -> float:
         """Historical: average gross margin a cross-store customer (home store elsewhere) generates at `store` in the

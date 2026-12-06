@@ -19,6 +19,15 @@ from pathlib import Path
 from .engine import POLICY, Engine
 
 MODEL = os.environ.get("DESK_MODEL", "claude-sonnet-5-5")
+# USD per million tokens (input, output), Claude API list prices, Nov 2026
+PRICES = {"claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50), "claude-opus-5-5": (4.00, 20.00)}
+
+
+def cost_usd(usage: dict, model: str = MODEL) -> float | None:
+    if model not in PRICES or not usage:
+        return None
+    pin, pout = PRICES[model]
+    return round((usage.get("input_tokens", 0) * pin + usage.get("output_tokens", 0) * pout) / 1e6, 4)
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 TOP_N = 3                                   # owner call: top 3 opportunities a week
 
@@ -48,12 +57,20 @@ Rules:
   (discount_premium_over_best_no_discount_aed > 0). The north star is incremental gross margin, not revenue.
 - The action must pass check_policy. Prefer an action whose control group is measurable; if none is, say it will be
   read as directional and counted in the programme-level result.
+- Learn from history: call past_campaigns first. compare_options already uses what past campaigns measured; say in
+  learning_note what history changed (e.g. a channel or discount that did better or worse than planned), or that there
+  is no history yet. Never propose an option flagged conflicts_with_manager_feedback.
+- Rank by expected_net_margin_aed (after send cost). Default to compare_options "best". You MAY instead use this week's
+  test slot, only on the option compare_options marks test_candidate (its "suggested_test"), when tests_left_this_week
+  > 0. Then set is_test true and explain in test_reason, quoting chance_better_than_best and expected_cost_vs_best_aed.
+  Compare all four channels and discounts 0, 0.05, 0.10, 0.15 in compare_options.
 - Draft the customer message in English AND Modern Standard Arabic. Warm, specific to the two stores (say e.g. "our Beauty store"), no false urgency,
   no invented facts about products or prices beyond the offer. You may use {{first_name}}. Max 2 short sentences each.
 Return ONLY a JSON object: {{"from_brand": "...", "to_brand": "...", "channel": "email|sms|app_push|whatsapp",
-"discount": 0.0, "expected_incremental_gross_margin_aed": 0, "eligible_audience": 0, "control_group_share": 0.0,
+"discount": 0.0, "is_test": false, "test_reason": "", "learning_note": "one sentence",
+"expected_incremental_gross_margin_aed": 0, "expected_net_margin_aed": 0, "eligible_audience": 0, "control_group_share": 0.0,
 "measurable": true, "rationale": "2-3 sentences", "alternatives": [{{"channel": "...", "discount": 0.0,
-"expected_incremental_gross_margin_aed": 0, "gap_vs_best_aed": 0, "why_not": "..."}}], "message_en": "...", "message_ar": "..."}}"""
+"expected_net_margin_aed": 0, "gap_vs_best_aed": 0, "why_not": "..."}}], "message_en": "...", "message_ar": "..."}}"""
 
 
 def tool_specs(names: list[str]) -> list[dict]:
@@ -79,6 +96,10 @@ def tool_specs(names: list[str]) -> list[dict]:
                             "input_schema": {"type": "object", "properties": {**pair, "options": {"type": "array", "items": {
                                 "type": "object", "properties": {"channel": action["channel"], "discount": action["discount"]},
                                 "required": ["channel", "discount"]}}}, "required": [*pair, "options"]}},
+        "past_campaigns": {"description": "What the desk has already sent: each campaign's predicted vs measured uplift and "
+                           "margin, whether it was a test, the manager's rejections with reasons, and the learned message "
+                           "effect per channel and discount effect per store vs the planning assumption.",
+                           "input_schema": {"type": "object", "properties": {"from_brand": brand, "to_brand": brand}}},
     }
     return [{"name": n, **specs[n]} for n in names]
 
@@ -90,6 +111,8 @@ def call_tool(engine: Engine, name: str, args: dict):
         return engine.pair_detail(args["from_brand"], args["to_brand"])
     if name == "compare_options":
         return engine.compare_options(args["from_brand"], args["to_brand"], args["options"])
+    if name == "past_campaigns":
+        return engine.past_campaigns(args.get("from_brand"), args.get("to_brand"))
     if name == "check_policy":
         return engine.check_policy(args["from_brand"], args["to_brand"], args["channel"], float(args["discount"]))
     raise ValueError(f"unknown tool {name}")
@@ -102,15 +125,15 @@ def _parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
-def run_agent(engine: Engine, system: str, user: str, tools: list[str], client=None, max_turns: int = 12,
-              progress: bool = False) -> dict:
+def run_agent(engine: Engine, system: str, user: str, tools: list[str], client=None, max_turns: int = 14,
+              progress: bool = False, model: str | None = None) -> dict:
     """Tool-use loop. Returns {"output": parsed JSON, "trace": [...], "usage": {...}}."""
     import anthropic
     client = client or anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     trace, tin, tout = [], 0, 0
     for _ in range(max_turns):
-        r = client.messages.create(model=MODEL, system=system, max_tokens=2500,
+        r = client.messages.create(model=model or MODEL, system=system, max_tokens=2500,
                                    tools=tool_specs(tools), messages=messages)
         tin += r.usage.input_tokens
         tout += r.usage.output_tokens
@@ -130,29 +153,65 @@ def run_agent(engine: Engine, system: str, user: str, tools: list[str], client=N
     raise RuntimeError("agent did not finish within the turn limit")
 
 
-# ---------------------------------------------------------------- offline stand-in (tests / no key)
-def _mock_cycle(engine: Engine) -> dict:
-    opps, actions = [], []
+# ---------------------------------------------------------------- offline stand-in (tests, simulations, no key)
+GRID = [{"channel": ch, "discount": d} for ch in POLICY["channels"] for d in (0.0, 0.05, 0.10, 0.15)]
+
+
+def mock_analyst(engine: Engine) -> dict:
+    opps = []
     for i, p in enumerate(engine.brand_pair_stats(top=TOP_N), 1):
         d = engine.pair_detail(p["from_brand"], p["to_brand"])
         opps.append({"rank": i, "from_brand": p["from_brand"], "to_brand": p["to_brand"],
                      "headline": f"{p['from_brand']} shoppers are {p['affinity_lift']}x as likely to shop {p['to_brand']}",
                      "evidence": [f"Affinity lift {p['affinity_lift']}", f"Audience {d['audience_size']}"],
                      "why_it_matters": "Mock run (no AI call).", "risks": ["Mock output"], "confidence": "medium"})
-        options = [(ch, disc, engine.check_policy(p["from_brand"], p["to_brand"], ch, disc))
-                   for ch in ("email", "whatsapp") for disc in (0.0, 0.10)]
-        options = [o for o in options if o[2]["passed"]]
-        ch, disc, best = max(options, key=lambda o: o[2]["estimate_for_eligible"]["expected_incremental_gross_margin_aed"])
-        est = best["estimate_for_eligible"]
-        actions.append({"from_brand": p["from_brand"], "to_brand": p["to_brand"], "channel": ch, "discount": disc,
-                        "expected_incremental_gross_margin_aed": est["expected_incremental_gross_margin_aed"],
-                        "eligible_audience": best["eligible_audience"],
-                        "control_group_share": est["control_group"]["holdout_share"],
-                        "measurable": est["control_group"]["measurable"], "rationale": "Mock run (no AI call).",
-                        "alternatives": [], "message_en": f"Hi {{first_name}}, discover {p['to_brand']}.",
-                        "message_ar": f"مرحباً {{first_name}}، اكتشف {p['to_brand']}."})
-    return {"analyst": {"output": {"opportunities": opps}, "trace": [], "usage": {}},
-            "strategist": [{"output": a, "trace": [], "usage": {}} for a in actions]}
+    return {"output": {"opportunities": opps}, "trace": [], "usage": {}}
+
+
+def mock_strategist(engine: Engine, opp: dict) -> dict:
+    """Deterministic stand-in that follows the same rules as the real Strategist: best option, or this week's test."""
+    a, b = opp["from_brand"], opp["to_brand"]
+    cmp = engine.compare_options(a, b, GRID)
+    pick, is_test = cmp["best"], False
+    if cmp["suggested_test"] and cmp["tests_left_this_week"] > 0:
+        pick, is_test = cmp["suggested_test"], True
+    if pick is None:
+        raise RuntimeError(f"no acceptable option for {a}->{b}")
+    row = next(r for r in cmp["options"] if r["channel"] == pick["channel"] and r["discount"] == pick["discount"])
+    n_hist = len(engine.memory.campaigns)
+    action = {"from_brand": a, "to_brand": b, "channel": row["channel"], "discount": row["discount"], "is_test": is_test,
+              "test_reason": "Mock: suggested test" if is_test else "",
+              "learning_note": f"Mock: estimates use {n_hist} past campaigns." if n_hist else "Mock: no history yet.",
+              "expected_incremental_gross_margin_aed": row["expected_incremental_gross_margin_aed"],
+              "expected_net_margin_aed": row["expected_net_margin_aed"], "eligible_audience": row["eligible_audience"],
+              "control_group_share": row["control_group_share"], "measurable": row["measurable"],
+              "rationale": "Mock run (no AI call).", "alternatives": [],
+              "message_en": f"Hi {{first_name}}, discover our {b} store.", "message_ar": f"مرحباً {{first_name}}، اكتشف متجر {b}."}
+    return {"output": action, "trace": [], "usage": {}}
+
+
+def plan_action(engine: Engine, opp: dict, mock: bool, progress: bool = False, model: str | None = None,
+                feedback: str | None = None) -> dict:
+    """Strategist for one opportunity. Uses this week's test slot if it marks the action as a test."""
+    if mock:
+        res = mock_strategist(engine, opp)
+    else:
+        if progress:
+            print(f"Strategist agent: designing the action for {opp['from_brand']} -> {opp['to_brand']}…", flush=True)
+        user = "Design the action for this opportunity:\n" + json.dumps(opp, ensure_ascii=False)
+        if feedback:
+            user += "\n\nThe manager rejected your previous proposal for this pair: " + feedback + \
+                    "\nPropose a different action that respects this feedback."
+        res = run_agent(engine, STRATEGIST_SYSTEM, user, ["past_campaigns", "pair_detail", "compare_options", "check_policy"],
+                        progress=progress, model=model)
+    out = res["output"]
+    if out.get("is_test"):
+        if engine.memory.tests_left > 0:
+            engine.memory.tests_used_this_week += 1
+        else:                                       # the engine, not the agent, enforces the test budget
+            out["is_test"] = False
+            out["test_reason"] = "Test budget for this week already used; treated as a normal campaign."
+    return res
 
 
 # ---------------------------------------------------------------- checks
@@ -180,29 +239,28 @@ def faithfulness(agent_result: dict) -> dict:
     return {"numbers_stated": len(stated), "unsupported": unsupported, "faithful": not unsupported}
 
 
-def run_cycle(engine: Engine, mock: bool | None = None, progress: bool = False) -> dict:
+def run_cycle(engine: Engine, mock: bool | None = None, progress: bool = False, model: str | None = None) -> dict:
     mock = os.environ.get("DESK_MOCK") == "1" if mock is None else mock
     t0 = time.time()
     if mock:
-        cycle = _mock_cycle(engine)
+        analyst = mock_analyst(engine)
     else:
         if progress:
             print("Analyst agent: looking for this week's cross-brand opportunities…", flush=True)
         analyst = run_agent(engine, ANALYST_SYSTEM,
                             f"It is {dt.date.today():%d %B %Y}. Find this week's top {TOP_N} cross-brand opportunities.",
-                            ["brand_pair_stats", "pair_detail"], progress=progress)
-        strategist = []
-        for o in analyst["output"]["opportunities"][:TOP_N]:
-            if progress:
-                print(f"Strategist agent: designing the action for {o['from_brand']} -> {o['to_brand']}…", flush=True)
-            strategist.append(run_agent(engine, STRATEGIST_SYSTEM,
-                                        "Design the action for this opportunity:\n" + json.dumps(o, ensure_ascii=False),
-                                        ["pair_detail", "compare_options", "check_policy"], progress=progress))
-        cycle = {"analyst": analyst, "strategist": strategist}
-    cycle["meta"] = {"created": dt.datetime.now().isoformat(timespec="seconds"), "model": "mock" if mock else MODEL,
-                     "seconds": round(time.time() - t0, 1),
-                     "checks": {"analyst": faithfulness(cycle["analyst"]) if not mock else None,
-                                "strategist": [faithfulness(s) for s in cycle["strategist"]] if not mock else None}}
+                            ["brand_pair_stats", "pair_detail"], progress=progress, model=model)
+    opps = analyst["output"]["opportunities"][:TOP_N]
+    engine.plan_test([(o["from_brand"], o["to_brand"]) for o in opps], GRID)
+    strategist = [plan_action(engine, o, mock, progress, model) for o in opps]
+    cycle = {"analyst": analyst, "strategist": strategist}
+    m = "mock" if mock else (model or MODEL)
+    usage = {k: sum((r.get("usage") or {}).get(k, 0) for r in [analyst, *strategist]) for k in ("input_tokens", "output_tokens")}
+    cycle["meta"] = {"created": dt.datetime.now().isoformat(timespec="seconds"), "model": m,
+                     "seconds": round(time.time() - t0, 1), "usage": usage, "cost_usd": cost_usd(usage, m),
+                     "week": engine.memory.week, "campaigns_in_memory": len(engine.memory.campaigns),
+                     "checks": {"analyst": faithfulness(analyst) if not mock else None,
+                                "strategist": [faithfulness(s) for s in strategist] if not mock else None}}
     return cycle
 
 
